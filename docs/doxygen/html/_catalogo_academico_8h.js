@@ -23,5 +23,6 @@ var _catalogo_academico_8h =
     [ "CatalogoAcademico_GuardarCSV", "_catalogo_academico_8h.html#afe15d4c2619ecfe25de161d284b3a8d7", null ],
     [ "CatalogoAcademico_Limpiar", "_catalogo_academico_8h.html#af11835ca05359ecf30e5fcd4e2025121", null ],
     [ "CatalogoAcademico_New", "_catalogo_academico_8h.html#aa27a940d2f0fddba331f3587c72a40fa", null ],
-    [ "CatalogoAcademico_ObtenerGruposDeMateria", "_catalogo_academico_8h.html#a44c38541c5710dcd1d42795b6f7b0319", null ]
+    [ "CatalogoAcademico_ObtenerGruposDeMateria", "_catalogo_academico_8h.html#a44c38541c5710dcd1d42795b6f7b0319", null ],
+    [ "CatalogoAcademico_ValidarConsistenciaDiasGrupo", "_catalogo_academico_8h.html#a3728afd138c9046ef59b834eb2987a4e", null ]
 ];

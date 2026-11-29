@@ -130,33 +130,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_docs_2_repo
 <li><b>Tablero de planificación:</b> <a href="https://github.com/users/luissalinas-ux/projects/1">https://github.com/users/luissalinas-ux/projects/1</a></li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-1. Marco Conceptual y Justificación del Proyecto</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-1.1 Conceptos fundamentales</h2>
-<ul>
-<li><b>Ingeniería:</b> Es la disciplina que aplica conocimientos científicos, matemáticos y metodológicos para diseñar, construir y optimizar soluciones prácticas a problemas reales de la sociedad bajo restricciones de tiempo, recursos y viabilidad.</li>
-<li><b>Ingeniero:</b> Es el profesional capaz de analizar situaciones complejas, modelar sistemas abstractos y transformar requerimientos ambiguos en herramientas funcionales, eficientes y sostenibles.</li>
-<li><b>Proyecto:</b> Es un esfuerzo temporal y planificado, con objetivos definidos, entregables concretos y recursos asignados, orientado a crear un producto o servicio único que resuelva una necesidad específica.</li>
-</ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
-1.2 Planteamiento del problema y Justificación</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+1 Planteamiento del problema y Justificación</h2>
 <p>En la Facultad de Ingeniería de la UNAM, cada inicio de semestre miles de estudiantes enfrentan un proceso complejo al conformar su carga académica. Actualmente, el alumnado consulta de manera manual la oferta de horarios publicada por la División de Servicios Escolares, anota en hojas de cálculo o cuadernos los grupos de su interés y verifica uno por uno que no existan traslapes entre sesiones teóricas y de laboratorio, que la suma de créditos respete los límites reglamentarios y que la distribución diaria resulte viable. Este método artesanal consume horas de trabajo, provoca errores humanos en la verificación de empalmes y obliga al estudiante a improvisar combinaciones subóptimas cuando el cupo de un grupo deseado se agota durante el turno de inscripción.</p>
-<p>Ante esta problemática de carácter social dentro de nuestra comunidad universitaria, el equipo desarrollará un <b>Planificador Académico y Generador Inteligente de Horarios Universitarios</b> mediante una aplicación de consola modular. El propósito central consiste en sustituir la planeación manual por un sistema local capaz de administrar el catálogo semestral de asignaturas, grupos y docentes, permitir al estudiante construir o deshacer selecciones paso a paso y generar automáticamente todas las combinaciones válidas de horarios libres de traslapes según sus preferencias de créditos y disponibilidad horaria. Con ello, la comunidad estudiantil de la Facultad de Ingeniería obtendrá una herramienta gratuita, rápida y confiable que reduce el estrés previo a las inscripciones y optimiza el aprovechamiento de su tiempo académico.</p>
-<p>El desarrollo del proyecto se llevará a cabo el semestre en curso, utilizando infraestructura tecnológica de costo cero basada en software libre y herramientas estándar de desarrollo en lenguaje C, control de versiones con Git y gestión colaborativa en la nube. Al tratarse de un proyecto de impacto social y académico orientado al bienestar estudiantil, no se persiguen ganancias comerciales directas ni cobros por licencia; su retorno de valor radica en el ahorro de tiempo para los alumnos y en su potencial adopción como herramienta de apoyo por consejeros académicos o agrupaciones estudiantiles. A lo largo de su construcción, los integrantes del equipo consolidarán un aprendizaje significativo al conectar los fundamentos teóricos de abstracción de datos, manejo dinámico de memoria, diseño modular y algoritmos de búsqueda exhaustiva con poda (Backtracking) en un producto de ingeniería funcional y verificable.</p>
+<p>Ante esta problemática de carácter social dentro de nuestra comunidad universitaria, el equipo desarrollará un <b>Planificador Académico y Generador Inteligente de Horarios Universitarios</b> mediante una aplicación de consola modular. El propósito central consiste en sustituir la planeación manual por un sistema local capaz de administrar el catálogo semestral de asignaturas, grupos y docentes con validación automática de compatibilidad horaria, permitir al estudiante construir, deshacer o rehacer selecciones paso a paso y generar automáticamente todas las combinaciones válidas de horarios libres de traslapes según sus preferencias y disponibilidad. Con ello, la comunidad estudiantil de la Facultad de Ingeniería obtendrá una herramienta gratuita, rápida y confiable que reduce el estrés previo a las inscripciones y optimiza el aprovechamiento de su tiempo académico.</p>
+<p>El desarrollo del proyecto se llevará a cabo el semestre en curso, utilizando infraestructura tecnológica de costo cero basada en software libre y herramientas estándar de desarrollo en lenguaje C99, control de versiones con Git y gestión colaborativa en la nube. Al tratarse de un proyecto de impacto social y académico orientado al bienestar estudiantil, no se persiguen ganancias comerciales directas ni cobros por licencia; su retorno de valor radica en el ahorro de tiempo para los alumnos y en su potencial adopción como herramienta de apoyo por consejeros académicos o agrupaciones estudiantiles. A lo largo de su construcción, los integrantes del equipo consolidarán un aprendizaje significativo al conectar los fundamentos teóricos de abstracción de datos, manejo dinámico de memoria, diseño modular y algoritmos de búsqueda exhaustiva con poda (<em>Backtracking</em>) en un producto de ingeniería funcional y verificable.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 2. Hipótesis de Solución</h1>
-<p>Si se diseña e implementa un sistema modular basado en Tipos Abstractos de Datos (TAD) totalmente encapsulados y estructuras dinámicas doblemente enlazadas, acoplado a un motor de búsqueda por retroceso (<em>Backtracking</em>) con persistencia en archivos estructurados, entonces será posible administrar eficientemente la oferta académica de la Facultad de Ingeniería y generar de manera automática horarios libres de traslapes que cumplan las restricciones de créditos y disponibilidad del estudiante, eliminando los errores de planeación manual en tiempos de respuesta imperceptibles para el usuario.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<p>Si se diseña e implementa un sistema modular basado en Tipos Abstractos de Datos (TAD) totalmente encapsulados y estructuras dinámicas doblemente enlazadas (<span class="tt"><a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a></span>, <span class="tt"><a class="el" href="_stack_8h.html#acccdaeb94a63f3757825012007215c0d" title="Tipo opaco que representa una Pila (LIFO).">Stack</a></span> y <span class="tt"><a class="el" href="_queue_8h.html#ad4f29a362a072ba563b41ae8e935c6fc" title="Tipo opaco que representa una Cola (FIFO).">Queue</a></span>), acoplado a un motor de búsqueda por retroceso (<em>Backtracking</em>) con validación integral de compatibilidad horaria y persistencia en archivos estructurados, entonces será posible administrar eficientemente la oferta académica de la Facultad y generar de manera automática horarios libres de traslapes que cumplan las restricciones de disponibilidad del estudiante, eliminando los errores de planeación manual en tiempos de respuesta imperceptibles para el usuario.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 2.1 Alcance del Producto Mínimo Viable (MVP)</h2>
 <ul>
 <li><b>Funcionalidades incluidas en el MVP:</b><ol type="1">
-<li>Operaciones CRUD completas (Crear, Consultar, Actualizar y Eliminar) para el catálogo de asignaturas, grupos, docentes y horarios guardados.</li>
-<li>Gestión de solicitudes de inscripción mediante atención ordenada de turnos y capacidad de deshacer la última selección realizada por el alumno.</li>
-<li>Búsqueda de asignaturas/grupos por clave o nombre y ordenamiento del catálogo.</li>
-<li>Generación automática de combinaciones válidas de horario sin traslapes respetando un tope máximo de créditos y bloques de horas libres deseados.</li>
-<li>Persistencia automática de datos en archivos de texto estructurado (CSV) al iniciar el programa y tras cada modificación del catálogo.</li>
+<li><b>Catálogo Académico Jerárquico y CRUD:</b> Consulta de asignaturas con despliegue jerárquico de sus grupos ofertados y profesor titular asignado, búsqueda por clave o nombre, y altas/bajas con validación de integridad (sesiones de 2 horas en bloques impares de <span class="tt">07:00</span> a <span class="tt">21:00</span> y consistencia en los días de clase de lunes a viernes entre grupos de una misma materia, con sábado exento).</li>
+<li><b>Planificación FIFO e Inscripción Interactiva:</b> Cola de materias pendientes por planificar (<span class="tt"><a class="el" href="_queue_8h.html#ad4f29a362a072ba563b41ae8e935c6fc" title="Tipo opaco que representa una Cola (FIFO).">Queue</a></span> FIFO) para organizar las asignaturas deseadas, inscripción y baja de grupos con validación instantánea de cupo y traslapes, e historial completo de <b>Deshacer (<span class="tt">Undo</span>)</b> y <b>Rehacer (<span class="tt">Redo</span>)</b> respaldado por pilas (<span class="tt"><a class="el" href="_stack_8h.html#acccdaeb94a63f3757825012007215c0d" title="Tipo opaco que representa una Pila (LIFO).">Stack</a></span> LIFO).</li>
+<li><b>Interfaz Intuitiva en 3 Módulos y Navegación con Pila:</b> Menú principal estructurado en <em>Catálogo Académico</em>, <em>Mi Inscripción</em> y <em>Optimizador</em>, con historial de pantallas gobernado por una pila (<span class="tt"><a class="el" href="_stack_8h.html#acccdaeb94a63f3757825012007215c0d" title="Tipo opaco que representa una Pila (LIFO).">Stack</a></span>) para regresar con <span class="tt">0. Atrás</span> y cancelar cualquier captura intermedia.</li>
+<li><b>Visualización Matricial del Horario:</b> Despliegue tabular semanal (<span class="tt">Lun</span> a <span class="tt">Sab</span> en filas y bloques de 2 horas impares desde la primera hasta la última clase de la semana en columnas), acompañado del detalle de profesores y créditos acumulados.</li>
+<li><b>Generación Automática por Backtracking:</b> Combinación automática de horarios sin traslapes respetando franjas horarias bloqueadas por el alumno, tomando directamente las materias de su cola FIFO o claves ingresadas manualmente.</li>
+<li><b>Persistencia en CSV:</b> Guardado y carga del catálogo de materias, profesores y grupos en archivos de texto estructurado (<span class="tt">data/*.csv</span>).</li>
 </ol>
 </li>
 <li><b>Funcionalidades fuera del alcance de este MVP (futuras iteraciones):</b><ol type="1">
@@ -167,77 +159,95 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_docs_2_repo
 </li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 3. Vista de Usuario</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 3.1 Perfil del usuario y contexto de uso</h2>
-<p>El usuario promedio del sistema es un estudiante de licenciatura de la Facultad de Ingeniería de la UNAM (o un tutor académico) con conocimientos básicos de operación en computadora, que necesita organizar su carga semestral antes de su fecha y hora asignada de inscripción. El sistema se opera directamente desde una terminal de texto mediante menús numéricos claros y secuenciales, sin requerir conexión a internet.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<p>El usuario objetivo del sistema es un estudiante de licenciatura de la Facultad de Ingeniería de la UNAM con conocimientos básicos de operación en computadora, que necesita planificar y validar su carga semestral antes de su fecha y hora asignada de inscripción. El sistema se opera directamente desde una terminal de texto mediante tres módulos principales claros y secuenciales, sin requerir conexión a internet.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 3.2 Flujo de interacción (Entradas y Salidas)</h2>
 <ol type="1">
-<li><b>Inicio y carga de información:</b> Al abrir el programa, el sistema carga automáticamente la información académica previamente registrada (asignaturas, docentes y grupos disponibles con sus días, horarios, créditos y cupos).</li>
-<li><b>Administración del catálogo (Modo Gestión):</b> El usuario puede dar de alta nuevas materias, registrar profesores, abrir grupos con sus respectivos horarios o modificar y eliminar registros existentes. Cada cambio queda guardado automáticamente para futuras sesiones.</li>
-<li><b>Armado manual asistido:</b> El alumno selecciona una por una las asignaturas o grupos que desea cursar. El sistema valida al instante que el grupo tenga cupo, que no exista empalme con las materias ya elegidas. Si el alumno se equivoca o cambia de opinión, puede deshacer su última elección con una sola opción.</li>
-<li><b>Generación automática de horarios:</b> El alumno indica qué asignaturas desea inscribir en el semestre, su límite máximo de créditos y, opcionalmente, qué días o franjas horarias necesita mantener libres. El sistema procesa las combinaciones posibles y presenta en pantalla todas las opciones de horario válidas encontradas, permitiendo guardar la favorita en un archivo de reporte legible.</li>
+<li><b>Inicio y carga de información:</b> Al abrir el programa, el sistema precarga un catálogo representativo de asignaturas y grupos (o carga los archivos CSV guardados en <span class="tt">data/</span>) e inicializa la sesión activa del estudiante junto con la pila de navegación.</li>
+<li><b>Catálogo Académico (Módulo 1):</b> El estudiante explora la tabla limpia de asignaturas (<span class="tt">Clave</span>, <span class="tt">Asignatura</span>, <span class="tt">Créditos</span>, <span class="tt">Grupos</span>). Al seleccionar una materia, el sistema despliega todos sus grupos con el profesor asignado, cupo y bloques horarios, permitiendo inscribir un grupo o encolar la asignatura directamente. También permite buscar materias, dar de alta/baja asignaturas o grupos verificando su consistencia horaria y sincronizar archivos CSV.</li>
+<li><b>Mi Inscripción (Módulo 2):</b> El alumno consulta su horario semanal en formato de tabla matricial, despacha en orden FIFO la siguiente asignatura de su cola de materias por planificar, inscribe o da de baja grupos y utiliza <b>Deshacer (<span class="tt">Undo</span>)</b> o <b>Rehacer (<span class="tt">Redo</span>)</b> viendo en tiempo real qué movimiento será revertido o reaplicado.</li>
+<li><b>Optimizador de Horarios (Módulo 3):</b> El alumno configura franjas horarias no disponibles (por trabajo, traslado o comida) y ejecuta el generador automático (<em>Backtracking</em>) sobre las materias acumuladas en su cola FIFO o sobre claves específicas. El sistema muestra todas las combinaciones válidas en formato tabular y permite adoptar la opción elegida directamente como horario activo.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
-3.3 Boceto de la interfaz en consola</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+3.3 Boceto de la interfaz en consola y tabla de horario</h2>
+<div class="fragment"><div class="line">+------------------------------------------------------------------+</div>
+<div class="line">|         PLANIFICADOR ACADEMICO DE HORARIOS - FI-UNAM             |</div>
+<div class="line">+------------------------------------------------------------------+</div>
+<div class="line">  Estudiante: Estudiante FI-UNAM | Inscritas: 3 | Creditos: 28</div>
+<div class="line">  Catalogo: 5 asignaturas | Cola pendiente (FIFO): 1 (Siguiente: 1324)</div>
+<div class="line">--------------------------------------------------------------------</div>
+<div class="line">  [MENU PRINCIPAL]</div>
+<div class="line">   1. Catalogo Academico   (Ver asignaturas, grupos, profesores y CSV)</div>
+<div class="line">   2. Mi Inscripcion       (Mi horario, cola FIFO, altas/bajas, Undo/Redo)</div>
+<div class="line">   3. Optimizador          (Franjas bloqueadas y generador Backtracking)</div>
+<div class="line">   0. Salir y liberar memoria</div>
+<div class="line"> </div>
+<div class="line">Selecciona una opcion: _</div>
+</div><!-- fragment --><p>Al consultar <b>Mi Horario Actual</b> o evaluar las propuestas del <b>Optimizador</b>, el sistema renderiza dinámicamente la matriz semanal ajustada entre la primera y la última clase de la semana:</p>
 <div class="fragment"><div class="line">====================================================================</div>
-<div class="line">   PLANIFICADOR ACADEMICO Y GENERADOR DE HORARIOS - FI UNAM</div>
+<div class="line">MI HORARIO ACTUAL: Estudiante FI-UNAM | Materias: 3 | Creditos totales: 28</div>
 <div class="line">====================================================================</div>
-<div class="line"> Estado actual: 14 Materias | 32 Grupos | Turnos en espera: 3</div>
-<div class="line">--------------------------------------------------------------------</div>
-<div class="line"> 1. Gestionar Catalogo Academico (Materias, Grupos, Profesores)</div>
-<div class="line"> 2. Armar Horario Paso a Paso (Validacion en vivo y Deshacer)</div>
-<div class="line"> 3. Generador Automatico de Horarios (Sin traslapes / Restricciones)</div>
-<div class="line"> 4. Gestionar Fila de Turnos de Inscripcion</div>
-<div class="line"> 5. Exportar Horario Seleccionado a Archivo</div>
-<div class="line"> 0. Guardar y Salir</div>
-<div class="line">--------------------------------------------------------------------</div>
-<div class="line"> Seleccione una opcion: _</div>
+<div class="line">+-----+----------+----------+----------+</div>
+<div class="line">| Dia | 07h-09h  | 09h-11h  | 11h-13h  |</div>
+<div class="line">+-----+----------+----------+----------+</div>
+<div class="line">| Lun | 1321-01  | 1322-01  |    --    |</div>
+<div class="line">| Mar |    --    |    --    | 1323-01  |</div>
+<div class="line">| Mie | 1321-01  | 1322-01  |    --    |</div>
+<div class="line">| Jue |    --    |    --    | 1323-01  |</div>
+<div class="line">| Vie |    --    | 1322-01  |    --    |</div>
+<div class="line">| Sab |    --    |    --    |    --    |</div>
+<div class="line">+-----+----------+----------+----------+</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 4. Vista Lógica o Abstracta</h1>
-<p>La arquitectura lógica del sistema separa estrictamente la interfaz de usuario (consola), los módulos de dominio y las estructuras de datos genéricas, garantizando encapsulamiento total (ocultamiento de información) y portabilidad.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+<p>La arquitectura lógica del sistema separa estrictamente la interfaz de usuario (consola), los módulos de dominio y las estructuras de datos genéricas, garantizando encapsulamiento total (ocultamiento de información mediante punteros opacos) y portabilidad en estándar C99.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 4.1 Tipos Abstractos de Datos (TAD) de Entidad</h2>
 <p>Cada concepto fundamental del dominio se modela como un TAD independiente con estado privado y operaciones bien definidas:</p><ul>
-<li><b>TAD <span class="tt"><a class="el" href="_profesor_8h.html#a9834c90ce96f5f1197a43ef9c89f4249" title="Tipo opaco que representa a un docente de la Facultad de Ingeniería.">Profesor</a></span>:</b> Encapsula el nombre completo. Provee operaciones de creación, consulta, actualización, destrucción y serialización.</li>
-<li><b>TAD <span class="tt"><a class="el" href="_materia_8h.html#abf68be375f44a775bfcab2a6be5256f4" title="Tipo opaco que representa una asignatura de la Facultad de Ingeniería.">Materia</a></span>:</b> Encapsula la clave oficial de asignatura (ej. <span class="tt">1321</span>), nombre, y número de créditos. Provee operaciones de consulta, validación y comparación.</li>
-<li><b>TAD <span class="tt"><a class="el" href="_grupo_8h.html#a888d0290db9ec029f93c0afd0eb1e647" title="Tipo opaco que representa un grupo ofertado para una asignatura.">Grupo</a></span>:</b> Encapsula el número de grupo, clave de la materia asociada, identificador del profesor titular, cupo disponible y una colección de bloques horarios (día de la semana, hora de inicio y hora de fin). Incluye operaciones para detectar traslapes directos contra otro grupo.</li>
-<li><b>TAD <span class="tt"><a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a></span>:</b> Representa una propuesta de inscripción para un estudiante (nombre, lista de grupos seleccionados y total de créditos acumulados). Permite agregar/retirar grupos, verificar compatibilidad horaria y formatear la tira de materias.</li>
+<li><b>TAD <span class="tt"><a class="el" href="_profesor_8h.html#a9834c90ce96f5f1197a43ef9c89f4249" title="Tipo opaco que representa a un docente de la Facultad de Ingeniería.">Profesor</a></span>:</b> Encapsula el nombre completo del docente. Provee operaciones de creación, consulta, actualización, destrucción y serialización CSV.</li>
+<li><b>TAD <span class="tt"><a class="el" href="_materia_8h.html#abf68be375f44a775bfcab2a6be5256f4" title="Tipo opaco que representa una asignatura de la Facultad de Ingeniería.">Materia</a></span>:</b> Encapsula la clave oficial de asignatura (ej. <span class="tt">1321</span>), nombre y número de créditos. Provee operaciones de consulta, validación y comparación.</li>
+<li><b>TAD <span class="tt"><a class="el" href="_grupo_8h.html#a888d0290db9ec029f93c0afd0eb1e647" title="Tipo opaco que representa un grupo ofertado para una asignatura.">Grupo</a></span>:</b> Encapsula el número de grupo, clave y nombre de la materia asociada, profesor titular, cupo disponible y una colección de bloques horarios. Valida estrictamente que cada sesión dure 2 horas exactas iniciando y terminando en hora impar dentro del rango <span class="tt">07:00</span>–<span class="tt">21:00</span>, sin duplicar sesiones en el mismo día, e incluye detección de traslapes contra otros grupos o franjas bloqueadas.</li>
+<li><b>TAD <span class="tt"><a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a></span>:</b> Representa una propuesta o inscripción activa de un estudiante (nombre, lista no propietaria de grupos seleccionados y total de créditos acumulados). Permite agregar/retirar grupos verificando duplicidad de asignaturas y compatibilidad horaria.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
 4.2 Estructuras de Datos Base (Implementadas sobre Listas Doblemente Enlazadas)</h2>
 <p>Para gestionar colecciones dinámicas de tamaño variable sin desperdicio de memoria, se emplean tres estructuras genéricas construidas todas sobre el mecanismo de <b>Lista Doblemente Enlazada</b>:</p><ul>
-<li><b>Lista Doblemente Enlazada (<span class="tt"><a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a></span>):</b> Estructura lineal bidireccional genérica que permite inserción, eliminación, recorrido en ambos sentidos, búsqueda lineal y ordenamiento por criterios configurables (clave, créditos o número de grupo).</li>
-<li><b>Pila (<span class="tt"><a class="el" href="_stack_8h.html#acccdaeb94a63f3757825012007215c0d" title="Tipo opaco que representa una Pila (LIFO).">Stack</a></span> sobre <span class="tt"><a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a></span>):</b> Estructura LIFO (<em>Last-In, First-Out</em>) apoyada internamente en una lista doblemente enlazada. Se utiliza para almacenar el <b>historial de acciones del alumno</b>, permitiendo ejecutar la operación <em>Deshacer</em> (<em>Undo</em>) al retirar grupos recién agregados al horario.</li>
-<li><b>Cola (<span class="tt"><a class="el" href="_queue_8h.html#ad4f29a362a072ba563b41ae8e935c6fc" title="Tipo opaco que representa una Cola (FIFO).">Queue</a></span> sobre <span class="tt"><a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a></span>):</b> Estructura FIFO (<em>First-In, First-Out</em>) apoyada internamente en una lista doblemente enlazada. Se utiliza para administrar la <b>fila de turnos de inscripción</b> de los estudiantes que solicitan generación o validación de horario.</li>
+<li><b>Lista Doblemente Enlazada (<span class="tt"><a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a></span>):</b> Estructura lineal bidireccional genérica (<span class="tt">void*</span>) con inserción/extracción en extremos $O(1)$, recorrido en ambos sentidos, búsqueda lineal, ordenamiento por inserción y gestión automática de memoria mediante punteros a función (<span class="tt"><a class="el" href="_d_l_l_8h.html#a605a6ee87cf14528e48a2862384297bf" title="Puntero a función para liberar la memoria de un elemento almacenado.">DLL_DestroyFn</a></span>).</li>
+<li><b>Pila (<span class="tt"><a class="el" href="_stack_8h.html#acccdaeb94a63f3757825012007215c0d" title="Tipo opaco que representa una Pila (LIFO).">Stack</a></span> sobre <span class="tt"><a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a></span>):</b> Estructura LIFO (<em>Last-In, First-Out</em>) apoyada internamente en una lista doblemente enlazada. Se emplea en tres puntos clave del sistema:<ol type="1">
+<li><span class="tt">historial_undo</span>: Almacena las inscripciones y bajas ejecutadas para revertirlas con <b>Deshacer (<span class="tt">Undo</span>)</b>.</li>
+<li><span class="tt">historial_redo</span>: Almacena las acciones revertidas para reaplicarlas con <b>Rehacer (<span class="tt">Redo</span>)</b>.</li>
+<li><span class="tt">nav_stack</span>: Controla el historial de pantallas en la interfaz de consola para retroceder mediante la opción <span class="tt">0. Atrás</span>.</li>
+</ol>
+</li>
+<li><b>Cola (<span class="tt"><a class="el" href="_queue_8h.html#ad4f29a362a072ba563b41ae8e935c6fc" title="Tipo opaco que representa una Cola (FIFO).">Queue</a></span> sobre <span class="tt"><a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a></span>):</b> Estructura FIFO (<em>First-In, First-Out</em>) apoyada internamente en una lista doblemente enlazada. Administra la <b>Cola de Materias por Planificar (<span class="tt">cola_materias</span>)</b>, permitiendo al estudiante encolar las claves de las asignaturas que desea cursar y despacharlas en orden de llegada tanto en el flujo de inscripción manual como en el optimizador automático.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 4.3 Tipos Abstractos de Datos (TAD) de Nivel Superior</h2>
 <p>El núcleo de la lógica de negocio reside en dos TADs orquestadores cuyas interfaces públicas cubren el 100 % de las operaciones requeridas por la aplicación cliente:</p><ol type="1">
-<li><b>TAD <span class="tt"><a class="el" href="_catalogo_academico_8h.html#aebd2ed29c855b5f3d7aa85732c6bc35a" title="Tipo opaco que centraliza materias, profesores y grupos ofertados.">CatalogoAcademico</a></span>:</b> Administra las colecciones maestras de materias, profesores y grupos mediante listas doblemente enlazadas. Centraliza las operaciones CRUD, los algoritmos de búsqueda y ordenamiento, la validación de integridad referencial (no eliminar una materia si tiene grupos activos) y la sincronización automática con los archivos de almacenamiento local.</li>
-<li><b>TAD <span class="tt"><a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a></span>:</b> Coordina el proceso de planeación del estudiante. Integra la cola de turnos de atención, el horario en construcción, la pila de historial para revertir decisiones y el motor algorítmico de generación automática de horarios.</li>
+<li><b>TAD <span class="tt"><a class="el" href="_catalogo_academico_8h.html#aebd2ed29c855b5f3d7aa85732c6bc35a" title="Tipo opaco que centraliza materias, profesores y grupos ofertados.">CatalogoAcademico</a></span>:</b> Administra las colecciones maestras propietarias de materias, profesores y grupos mediante listas doblemente enlazadas. Centraliza las operaciones CRUD, el borrado en cascada de grupos al eliminar una asignatura, la validación de consistencia de días hábiles (<span class="tt">Lun</span>–<span class="tt">Vie</span>, con sábado exento) entre grupos de una misma materia y la sincronización con archivos CSV.</li>
+<li><b>TAD <span class="tt"><a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a></span>:</b> Coordina el proceso de planeación del estudiante. Integra el horario activo (<span class="tt"><a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a></span>), la cola FIFO de materias pendientes (<span class="tt"><a class="el" href="_queue_8h.html#ad4f29a362a072ba563b41ae8e935c6fc" title="Tipo opaco que representa una Cola (FIFO).">Queue</a></span>), las pilas LIFO de historial (<span class="tt">historial_undo</span> e <span class="tt">historial_redo</span>), el registro de franjas horarias bloqueadas y el motor algorítmico de generación automática de horarios.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 4.4 Algoritmos Principales</h2>
 <ul>
-<li><b>Búsqueda Lineal Parametrizada:</b> Localiza materias por clave o nombre, profesores por nombre y grupos por clave de asignatura dentro de las listas doblemente enlazadas.</li>
-<li><b>Ordenamiento por Inserción / Burbuja sobre LDE:</b> Mantiene ordenados los catálogos por clave de asignatura o número de grupo tras cada inserción o eliminación.</li>
-<li><b>Backtracking (Búsqueda con Retroceso) para Generación de Horarios:</b> Dado un conjunto de N materias objetivo, y una máscara de horas bloqueadas por el estudiante, el algoritmo construye recursivamente un árbol de decisiones nivel por nivel (una materia por nivel):<ol type="1">
-<li>Selecciona un grupo candidato de la materia actual.</li>
-<li><b>Poda temprana:</b> Verifica si el grupo tiene cupo, si no se traslapa con ningún grupo ya incluido en la rama actual, si no invade horas bloqueadas por el usuario y si no rebasa el límite de créditos. Si falla alguna condición, descarta esa rama de inmediato.</li>
-<li>Si es válido, incorpora el grupo a la solución parcial y avanza recursivamente a la siguiente materia.</li>
-<li>Al asignar exitosamente las $N$ materias, registra una copia del <span class="tt"><a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a></span> válido en la lista de resultados y retrocede (<em>backtrack</em>) retirando el último grupo para explorar alternativas restantes.</li>
+<li><b>Búsqueda Lineal Parametrizada:</b> Localiza materias por clave exacta o coincidencia parcial de nombre (insensible a mayúsculas/minúsculas), profesores por nombre y grupos asociados a una asignatura dentro de las listas doblemente enlazadas.</li>
+<li><b>Ordenamiento por Inserción sobre <a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a>:</b> Mantiene ordenados alfabéticamente los catálogos de materias, profesores y grupos tras cada inserción o carga desde CSV.</li>
+<li><b>Backtracking (Búsqueda con Retroceso) para Generación de Horarios:</b> Dado un conjunto de $N$ materias objetivo (provenientes de la cola FIFO o ingresadas manualmente) y las franjas horarias bloqueadas por el estudiante, el algoritmo construye recursivamente un árbol de decisiones nivel por nivel (una materia por nivel):<ol type="1">
+<li><b>Pre-filtrado:</b> Antes de iniciar la recursión, descarta los grupos sin cupo (<span class="tt">cupo == 0</span>) o que invadan alguna franja bloqueada por el usuario.</li>
+<li><b>Poda temprana:</b> En cada nivel $i$, verifica mediante <span class="tt"><a class="el" href="_horario_alumno_8h.html#a524561f16970fd7bf2f3a1a10319ecb7" title="Inscribe un grupo al horario si no repite materia ni presenta traslapes horarios.">HorarioAlumno_AgregarGrupo</a></span> si el grupo candidato se traslapa con alguno de los grupos ya elegidos en la rama actual. Si existe conflicto, descarta esa rama de inmediato sin explorar niveles inferiores.</li>
+<li><b>Registro y retroceso:</b> Al asignar exitosamente las $N$ materias sin conflictos, clona el <span class="tt"><a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a></span> válido en la lista de resultados y retrocede (<em>backtrack</em>) retirando el último grupo para explorar el resto de combinaciones.</li>
 </ol>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
 4.5 Diagrama de Interacción y Flujo de Datos (E/S)</h2>
 <div class="fragment"><div class="line">+-------------------------------------------------------------------+</div>
-<div class="line">|               INTERFAZ DE CONSOLA (Entrada / Salida)              |</div>
-<div class="line">|        Lectura por teclado  &lt;---&gt;  Despliegue en pantalla         |</div>
+<div class="line">|        INTERFAZ DE CONSOLA (3 Modulos + Pila Navegacion Stack)    |</div>
+<div class="line">|   [1. Catalogo]   [2. Mi Inscripcion]   [3. Optimizador]  [0.Atras] |</div>
 <div class="line">+---------------------------------+---------------------------------+</div>
 <div class="line">                                  |</div>
 <div class="line">                 Invoca APIs completas (opacas)</div>
@@ -246,8 +256,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_docs_2_repo
 <div class="line">|                     TADs DE NIVEL SUPERIOR                        |</div>
 <div class="line">|  +-----------------------------+  +----------------------------+  |</div>
 <div class="line">|  |     CatalogoAcademico       |  |      MotorInscripcion      |  |</div>
-<div class="line">|  | - CRUD Materias/Grupos/Prof |  | - Cola de turnos (Queue)   |  |</div>
-<div class="line">|  | - Busqueda y Ordenamiento   |  | - Pila Undo (Stack)        |  |</div>
+<div class="line">|  | - CRUD Materias/Grupos/Prof |  | - Cola Materias (Queue)    |  |</div>
+<div class="line">|  | - Validacion bloques/dias   |  | - Pilas Undo/Redo (Stack)  |  |</div>
 <div class="line">|  | - Persistencia CSV          |  | - Algoritmo Backtracking   |  |</div>
 <div class="line">|  +--------------+--------------+  +-------------+--------------+  |</div>
 <div class="line">+-----------------|-------------------------------|-----------------+</div>
@@ -256,9 +266,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_docs_2_repo
 <div class="line">                                  |</div>
 <div class="line">                                  v</div>
 <div class="line">+-------------------------------------------------------------------+</div>
-<div class="line">|            TADs DE ENTIDAD Y ESTRUCTURAS BASE (sobre LDE)         |</div>
+<div class="line">|            TADs DE ENTIDAD Y ESTRUCTURAS BASE (sobre DLL)         |</div>
 <div class="line">|  Entidades: [Materia]  [Grupo]  [Profesor]  [HorarioAlumno]       |</div>
-<div class="line">|  Estructuras: [DLL Genérica] &lt;--- [Stack (LDE)] &amp; [Queue (LDE)]   |</div>
+<div class="line">|  Estructuras: [DLL Genérica] &lt;--- [Stack (DLL)] &amp; [Queue (DLL)]   |</div>
 <div class="line">+---------------------------------+---------------------------------+</div>
 <div class="line">                                  |</div>
 <div class="line">                      Lectura / Escritura local</div>
@@ -268,14 +278,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md_docs_2_repo
 <div class="line">|     data/materias.csv  |  data/profesores.csv  |  data/grupos.csv |</div>
 <div class="line">+-------------------------------------------------------------------+</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
 5. Metodología de Desarrollo de Software</h1>
 <p>Para garantizar la trazabilidad, el trabajo colaborativo y la calidad del código fuente a lo largo del semestre, el equipo emplea las siguientes herramientas de ingeniería de software:</p>
 <ol type="1">
 <li><b>Control de versiones distribuido (Git / GitHub):</b> Todo el código fuente, encabezados, archivos de prueba y documentación se gestionan en un repositorio remoto con historial incremental de <em>commits</em> por módulo desarrollado.</li>
 <li><b>Planificación ágil tipo Kanban (GitHub Projects):</b> Las actividades del proyecto se dividen en entregables verificables organizados en las columnas <em>Todo</em> (Por hacer), <em>In Progress</em> (En progreso) y <em>Done</em> (Terminado).</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Evidencia del tablero de planificación</h2>
 <p><img src="tablero_kanban.png" alt="Tablero Kanban en GitHub Projects" class="inline"/> </p>
 </div></div><!-- contents -->

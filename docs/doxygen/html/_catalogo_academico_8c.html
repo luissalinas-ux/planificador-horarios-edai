@@ -151,6 +151,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ab53ca0fdddbd734fdb0bdb781cd5222a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el profesor ubicado en una posición específica (base 0).  <br /></td></tr>
 <tr class="memitem:aaa24d403f5d0ba3eb50c5fcf5d93cd83" id="r_aaa24d403f5d0ba3eb50c5fcf5d93cd83"><td class="memItemLeft">Grupo *&#160;</td><td class="memItemRight"><a class="el" href="#aaa24d403f5d0ba3eb50c5fcf5d93cd83">CatalogoAcademico_AgregarGrupo</a> (CatalogoAcademico *cat, const char *clave_materia, const char *numero_grupo, const char *profesor_nombre, int cupo)</td></tr>
 <tr class="memdesc:aaa24d403f5d0ba3eb50c5fcf5d93cd83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea y registra un nuevo grupo vinculado a una materia existente del catálogo. Si el profesor aún no existe en el catálogo, lo registra automáticamente.  <br /></td></tr>
+<tr class="memitem:a3728afd138c9046ef59b834eb2987a4e" id="r_a3728afd138c9046ef59b834eb2987a4e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3728afd138c9046ef59b834eb2987a4e">CatalogoAcademico_ValidarConsistenciaDiasGrupo</a> (const CatalogoAcademico *cat, const Grupo *grupo)</td></tr>
+<tr class="memdesc:a3728afd138c9046ef59b834eb2987a4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida que un grupo tenga la misma cantidad de dias de clase (Lun-Vie) que los demas grupos registrados de la misma asignatura (Sabado exento).  <br /></td></tr>
 <tr class="memitem:a045663f84624097e7b04b1dae36aeb4c" id="r_a045663f84624097e7b04b1dae36aeb4c"><td class="memItemLeft">Grupo *&#160;</td><td class="memItemRight"><a class="el" href="#a045663f84624097e7b04b1dae36aeb4c">CatalogoAcademico_BuscarGrupo</a> (CatalogoAcademico *cat, const char *clave_materia, const char *numero_grupo)</td></tr>
 <tr class="memdesc:a045663f84624097e7b04b1dae36aeb4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca un grupo específico por clave de materia y número de grupo.  <br /></td></tr>
 <tr class="memitem:a44c38541c5710dcd1d42795b6f7b0319" id="r_a44c38541c5710dcd1d42795b6f7b0319"><td class="memItemLeft">DLL *&#160;</td><td class="memItemRight"><a class="el" href="#a44c38541c5710dcd1d42795b6f7b0319">CatalogoAcademico_ObtenerGruposDeMateria</a> (const CatalogoAcademico *cat, const char *clave_materia)</td></tr>
@@ -906,6 +908,37 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Nueva <a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a> no propietaria (destroy_fn = NULL) con los Grupo* correspondientes. El llamador debe liberar la lista con <a class="el" href="_d_l_l_8h.html#a917641cdb8d61dbd9d1fd5390fcabf79" title="Libera todos los nodos de la lista y la estructura misma, anulando el puntero.">DLL_Delete()</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a3728afd138c9046ef59b834eb2987a4e" name="a3728afd138c9046ef59b834eb2987a4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3728afd138c9046ef59b834eb2987a4e">&#9670;&#160;</a></span>CatalogoAcademico_ValidarConsistenciaDiasGrupo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CatalogoAcademico_ValidarConsistenciaDiasGrupo </td>
+          <td>(</td>
+          <td class="paramtype">const CatalogoAcademico *</td>          <td class="paramname"><span class="paramname"><em>cat</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Grupo *</td>          <td class="paramname"><span class="paramname"><em>grupo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valida que un grupo tenga la misma cantidad de dias de clase (Lun-Vie) que los demas grupos registrados de la misma asignatura (Sabado exento). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cat</td><td>Puntero constante al <a class="el" href="_catalogo_academico_8h.html#aebd2ed29c855b5f3d7aa85732c6bc35a" title="Tipo opaco que centraliza materias, profesores y grupos ofertados.">CatalogoAcademico</a>. </td></tr>
+    <tr><td class="paramname">grupo</td><td>Puntero constante al <a class="el" href="_grupo_8h.html#a888d0290db9ec029f93c0afd0eb1e647" title="Tipo opaco que representa un grupo ofertado para una asignatura.">Grupo</a> ya con sus bloques asignados. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si es consistente con la asignatura; false si difiere el numero de dias. </dd></dl>
 
 </div>
 </div>

@@ -26,27 +26,24 @@ var NAVTREE =
 [
   [ "Planificador Academico de Horarios FI-UNAM", "index.html", [
     [ "Reporte de Proyecto: Hipótesis", "md_docs_2_reporte___hipotesis.html", [
-      [ "1. Marco Conceptual y Justificación del Proyecto", "md_docs_2_reporte___hipotesis.html#autotoc_md2", [
-        [ "1.1 Conceptos fundamentales", "md_docs_2_reporte___hipotesis.html#autotoc_md3", null ],
-        [ "1.2 Planteamiento del problema y Justificación", "md_docs_2_reporte___hipotesis.html#autotoc_md4", null ]
+      [ "2. Hipótesis de Solución", "md_docs_2_reporte___hipotesis.html#autotoc_md4", [
+        [ "1 Planteamiento del problema y Justificación", "md_docs_2_reporte___hipotesis.html#autotoc_md2", null ],
+        [ "2.1 Alcance del Producto Mínimo Viable (MVP)", "md_docs_2_reporte___hipotesis.html#autotoc_md5", null ]
       ] ],
-      [ "2. Hipótesis de Solución", "md_docs_2_reporte___hipotesis.html#autotoc_md6", [
-        [ "2.1 Alcance del Producto Mínimo Viable (MVP)", "md_docs_2_reporte___hipotesis.html#autotoc_md7", null ]
+      [ "3. Vista de Usuario", "md_docs_2_reporte___hipotesis.html#autotoc_md7", [
+        [ "3.1 Perfil del usuario y contexto de uso", "md_docs_2_reporte___hipotesis.html#autotoc_md8", null ],
+        [ "3.2 Flujo de interacción (Entradas y Salidas)", "md_docs_2_reporte___hipotesis.html#autotoc_md9", null ],
+        [ "3.3 Boceto de la interfaz en consola y tabla de horario", "md_docs_2_reporte___hipotesis.html#autotoc_md10", null ]
       ] ],
-      [ "3. Vista de Usuario", "md_docs_2_reporte___hipotesis.html#autotoc_md9", [
-        [ "3.1 Perfil del usuario y contexto de uso", "md_docs_2_reporte___hipotesis.html#autotoc_md10", null ],
-        [ "3.2 Flujo de interacción (Entradas y Salidas)", "md_docs_2_reporte___hipotesis.html#autotoc_md11", null ],
-        [ "3.3 Boceto de la interfaz en consola", "md_docs_2_reporte___hipotesis.html#autotoc_md12", null ]
+      [ "4. Vista Lógica o Abstracta", "md_docs_2_reporte___hipotesis.html#autotoc_md12", [
+        [ "4.1 Tipos Abstractos de Datos (TAD) de Entidad", "md_docs_2_reporte___hipotesis.html#autotoc_md13", null ],
+        [ "4.2 Estructuras de Datos Base (Implementadas sobre Listas Doblemente Enlazadas)", "md_docs_2_reporte___hipotesis.html#autotoc_md14", null ],
+        [ "4.3 Tipos Abstractos de Datos (TAD) de Nivel Superior", "md_docs_2_reporte___hipotesis.html#autotoc_md15", null ],
+        [ "4.4 Algoritmos Principales", "md_docs_2_reporte___hipotesis.html#autotoc_md16", null ],
+        [ "4.5 Diagrama de Interacción y Flujo de Datos (E/S)", "md_docs_2_reporte___hipotesis.html#autotoc_md17", null ]
       ] ],
-      [ "4. Vista Lógica o Abstracta", "md_docs_2_reporte___hipotesis.html#autotoc_md14", [
-        [ "4.1 Tipos Abstractos de Datos (TAD) de Entidad", "md_docs_2_reporte___hipotesis.html#autotoc_md15", null ],
-        [ "4.2 Estructuras de Datos Base (Implementadas sobre Listas Doblemente Enlazadas)", "md_docs_2_reporte___hipotesis.html#autotoc_md16", null ],
-        [ "4.3 Tipos Abstractos de Datos (TAD) de Nivel Superior", "md_docs_2_reporte___hipotesis.html#autotoc_md17", null ],
-        [ "4.4 Algoritmos Principales", "md_docs_2_reporte___hipotesis.html#autotoc_md18", null ],
-        [ "4.5 Diagrama de Interacción y Flujo de Datos (E/S)", "md_docs_2_reporte___hipotesis.html#autotoc_md19", null ]
-      ] ],
-      [ "5. Metodología de Desarrollo de Software", "md_docs_2_reporte___hipotesis.html#autotoc_md21", [
-        [ "Evidencia del tablero de planificación", "md_docs_2_reporte___hipotesis.html#autotoc_md22", null ]
+      [ "5. Metodología de Desarrollo de Software", "md_docs_2_reporte___hipotesis.html#autotoc_md19", [
+        [ "Evidencia del tablero de planificación", "md_docs_2_reporte___hipotesis.html#autotoc_md20", null ]
       ] ]
     ] ],
     [ "Files", "files.html", [
@@ -64,7 +61,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_catalogo_academico_8c.html",
-"_profesor_8h.html#a7c0c756a331480ece41b75913db9c29e"
+"_motor_inscripcion_8h.html#acae6620b34ca75b620def44bd7732189"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

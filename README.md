@@ -1,68 +1,36 @@
 # Planificador Académico y Generador Inteligente de Horarios (FI-UNAM)
 
-Sistema modular de consola desarrollado en **C99** para la administración de oferta académica y generación automática de horarios libres de traslapes en la Facultad de Ingeniería de la UNAM.
+Sistema de consola desarrollado en **C99** bajo el paradigma de **Tipos Abstractos de Datos (TADs) opacos** para la asignatura **Estructura de Datos y Algoritmos I (EDAI)** de la Facultad de Ingeniería, UNAM.
 
-* **Asignatura:** Estructura de Datos y Algoritmos I (EDAI) — Semestre 2027-1
+## Equipo de Desarrollo
 * **Equipo:** Equipo alfa buena onda maravilla escuadrón lobo
 * **Integrantes:**
   * Castillo Espinoza Anette Hasabneya
   * Salinas Camacho Luis Eduardo
-* **Tablero Kanban:** [GitHub Projects](https://github.com/users/luissalinas-ux/projects/1)
-
----
+* **Tablero Kanban de Seguimiento:** [Ver proyecto en GitHub Projects](https://github.com/users/luissalinas-ux/projects/1)
 
 ## Características Principales
+* **Interfaz Intuitiva en 3 Módulos:**
+  1. **Catálogo Académico:** Exploración jerárquica (`Asignaturas -> Grupos, Profesor y Horarios`), búsqueda por clave o nombre, gestión CRUD con validación de reglas FI-UNAM y persistencia en CSV.
+  2. **Mi Inscripción:** Horario semanal en formato de tabla matricial (`Lun`–`Sab` por bloques de 2 horas impares de `07:00` a `21:00`), inscripción/baja con control de cupos, cola FIFO de asignaturas pendientes por planificar e historial completo de **Deshacer (`Undo`)** y **Rehacer (`Redo`)**.
+  3. **Optimizador de Horarios:** Configuración de franjas horarias no disponibles y generación automática de combinaciones libres de traslapes mediante **Backtracking recursivo con poda temprana**.
+* **Navegación con Pila (`Stack`):** Control de historial de pantallas para regresar con `0. Atrás` y cancelación segura en cualquier formulario.
+* **Reglas Académicas FI-UNAM:** Validación estricta de bloques de 2 horas en horarios impares (`07:00`–`21:00`) y consistencia en el número de días hábiles (`Lun`–`Vie`, con sábado opcional) entre todos los grupos de una misma asignatura.
 
-* **Arquitectura de TADs Opacos:** Ocultamiento total de información (`struct` definidos exclusivamente en los archivos `.c`) y compilación estricta sin advertencias (`-Wall -Wextra -Werror -std=c99`).
-* **Estructuras de Datos Genéricas (`void*`):**
-  * `DLL`: Lista doblemente enlazada con soporte para modo propietario (`DLL_DestroyFn`) y modo referencia, búsqueda lineal y ordenamiento.
-  * `Stack`: Pila LIFO implementada sobre `DLL` para gestionar el historial **Deshacer** (*Undo*) en inscripciones y bajas.
-  * `Queue`: Cola FIFO implementada sobre `DLL` para administrar la fila de turnos de atención de alumnos.
-* **Generador Automático (*Backtracking*):** Algoritmo recursivo con pre-filtrado y poda temprana que encuentra todas las combinaciones de grupos sin traslapes horarios y respetando franjas horarias bloqueadas por el estudiante.
-* **Persistencia en CSV:** Exportación e importación del catálogo de materias, profesores y grupos (`data/materias.csv`, `data/profesores.csv`, `data/grupos.csv`), además de un catálogo precargado con asignaturas de la FI-UNAM.
-
----
-
-## Estructura del Repositorio
-
+## Estructura del Proyecto
 ```text
-PlanificadorHorarios/
-├── include/                # Interfaces públicas (.h) de los TADs opacos
-├── src/                    # Implementaciones privadas (.c) y CLI (main.c)
-├── docs/                   # Reporte de Hipótesis, captura Kanban y salida Doxygen
-├── data/                   # Archivos CSV de persistencia local
-├── build/                  # Ejecutable compilado
-└── Doxyfile                # Configuración de documentación automática
-```
+planificador-horarios-edai/
+├── include/          # Interfaces públicas opacas (.h) documentadas con Doxygen
+├── src/              # Implementaciones privadas (.c) y cliente CLI (main.c)
+├── data/             # Archivos CSV de persistencia (materias, profesores, grupos)
+├── docs/             # Reporte técnico (Reporte_Hipotesis.md) y manual Doxygen
+├── build/            # Directorio de salida para el binario compilado
+├── Doxyfile          # Configuración para generación de documentación HTML
+└── README.md
 
----
-
-## Compilación y Ejecución
-
-### Windows (PowerShell + MinGW/GCC)
-
-```powershell
-New-Item -ItemType Directory -Force -Path build, data | Out-Null
-gcc -Wall -Wextra -Werror -std=c99 -Iinclude src/DLL.c src/Stack.c src/Queue.c src/Profesor.c src/Materia.c src/Grupo.c src/HorarioAlumno.c src/CatalogoAcademico.c src/MotorInscripcion.c src/main.c -o build/planificador.exe
-.\build\planificador.exe
-```
-
-### Linux / macOS
+## Compilación y Ejecución (Linux / macOS / Windows MinGW)
 
 ```bash
 mkdir -p build data
 gcc -Wall -Wextra -Werror -std=c99 -Iinclude src/*.c -o build/planificador
 ./build/planificador
-```
-
----
-
-## Documentación Técnica
-
-El proyecto cuenta con documentación generada mediante **Doxygen** y el documento de arquitectura completo en [`docs/Reporte_Hipotesis.md`](docs/Reporte_Hipotesis.md). Para regenerar el manual HTML:
-
-```bash
-doxygen Doxyfile
-```
-
-El resultado se genera en `docs/doxygen/html/index.html`.

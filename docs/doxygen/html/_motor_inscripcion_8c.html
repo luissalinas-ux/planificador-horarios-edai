@@ -113,11 +113,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_motor_inscrip
 </div><!--header-->
 <div class="contents">
 
-<p>Implementación privada del TAD <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a> y el algoritmo de Backtracking.  
+<p>Implementación privada del TAD <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a> y el algoritmo de Backtracking.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_motor_inscripcion_8h_source.html">MotorInscripcion.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_queue_8h_source.html">Queue.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_stack_8h_source.html">Stack.h</a>&quot;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 </div><table class="memberdecls">
@@ -126,38 +127,56 @@ Functions</h2></td></tr>
 <tr class="memitem:a95c568484fd9b3a9c14d3988776b8818" id="r_a95c568484fd9b3a9c14d3988776b8818"><td class="memItemLeft">MotorInscripcion *&#160;</td><td class="memItemRight"><a class="el" href="#a95c568484fd9b3a9c14d3988776b8818">MotorInscripcion_New</a> (CatalogoAcademico *catalogo)</td></tr>
 <tr class="memdesc:a95c568484fd9b3a9c14d3988776b8818"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea e inicializa el motor de inscripción enlazado a un catálogo académico.  <br /></td></tr>
 <tr class="memitem:a836917f9d8b4602f7450e311bfa1c2cc" id="r_a836917f9d8b4602f7450e311bfa1c2cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a836917f9d8b4602f7450e311bfa1c2cc">MotorInscripcion_Delete</a> (MotorInscripcion **motor)</td></tr>
-<tr class="memdesc:a836917f9d8b4602f7450e311bfa1c2cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera todos los recursos internos del motor (cola, pila y horario activo) y anula el puntero.  <br /></td></tr>
-<tr class="memitem:a32d413e4fcd86abf02d0b4846db42534" id="r_a32d413e4fcd86abf02d0b4846db42534"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a32d413e4fcd86abf02d0b4846db42534">MotorInscripcion_EncolarAlumno</a> (MotorInscripcion *motor, const char *nombre_alumno)</td></tr>
-<tr class="memdesc:a32d413e4fcd86abf02d0b4846db42534"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forma a un nuevo estudiante al final de la cola de turnos de inscripción.  <br /></td></tr>
-<tr class="memitem:a5a5f9566e9ee6bf99b5c1472e3e621ea" id="r_a5a5f9566e9ee6bf99b5c1472e3e621ea"><td class="memItemLeft">HorarioAlumno *&#160;</td><td class="memItemRight"><a class="el" href="#a5a5f9566e9ee6bf99b5c1472e3e621ea">MotorInscripcion_AtenderSiguienteAlumno</a> (MotorInscripcion *motor)</td></tr>
-<tr class="memdesc:a5a5f9566e9ee6bf99b5c1472e3e621ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atiende al siguiente alumno al frente de la cola FIFO convirtiéndolo en el horario activo. Reinicia la pila de historial Deshacer para la nueva sesión.  <br /></td></tr>
-<tr class="memitem:ac33c3f30f30df063def753b8f3c42e41" id="r_ac33c3f30f30df063def753b8f3c42e41"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac33c3f30f30df063def753b8f3c42e41">MotorInscripcion_GetCantidadEnCola</a> (const MotorInscripcion *motor)</td></tr>
-<tr class="memdesc:ac33c3f30f30df063def753b8f3c42e41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la cantidad de alumnos esperando en la cola de turnos.  <br /></td></tr>
-<tr class="memitem:aadaeb0df9c19d882717a7225fb11ed34" id="r_aadaeb0df9c19d882717a7225fb11ed34"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aadaeb0df9c19d882717a7225fb11ed34">MotorInscripcion_PeekSiguienteAlumno</a> (const MotorInscripcion *motor)</td></tr>
-<tr class="memdesc:aadaeb0df9c19d882717a7225fb11ed34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta el nombre del alumno que está al frente de la cola sin desencolarlo.  <br /></td></tr>
+<tr class="memdesc:a836917f9d8b4602f7450e311bfa1c2cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera todos los recursos internos del motor (cola, pilas y horario) y anula el puntero.  <br /></td></tr>
 <tr class="memitem:afc4fbc38ba4145cbe2a6e12caf3f3a74" id="r_afc4fbc38ba4145cbe2a6e12caf3f3a74"><td class="memItemLeft">HorarioAlumno *&#160;</td><td class="memItemRight"><a class="el" href="#afc4fbc38ba4145cbe2a6e12caf3f3a74">MotorInscripcion_GetHorarioActivo</a> (const MotorInscripcion *motor)</td></tr>
-<tr class="memdesc:afc4fbc38ba4145cbe2a6e12caf3f3a74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el horario del alumno que está siendo atendido actualmente.  <br /></td></tr>
+<tr class="memdesc:afc4fbc38ba4145cbe2a6e12caf3f3a74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el horario activo del estudiante.  <br /></td></tr>
+<tr class="memitem:a7d5413a8fcadd87e5f8d55d7c8219702" id="r_a7d5413a8fcadd87e5f8d55d7c8219702"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7d5413a8fcadd87e5f8d55d7c8219702">MotorInscripcion_RenombrarAlumno</a> (MotorInscripcion *motor, const char *nuevo_nombre)</td></tr>
+<tr class="memdesc:a7d5413a8fcadd87e5f8d55d7c8219702"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actualiza el nombre del estudiante propietario del horario activo.  <br /></td></tr>
+<tr class="memitem:a3097efb71118f4014c976ebed2deb13d" id="r_a3097efb71118f4014c976ebed2deb13d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3097efb71118f4014c976ebed2deb13d">MotorInscripcion_EncolarMateria</a> (MotorInscripcion *motor, const char *clave_materia)</td></tr>
+<tr class="memdesc:a3097efb71118f4014c976ebed2deb13d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Agrega la clave de una asignatura al final de la cola de planificación del estudiante. Evita duplicados en la cola y materias que ya estén inscritas en el horario activo.  <br /></td></tr>
+<tr class="memitem:a85505961edf288e3f1688913aa4dbdf2" id="r_a85505961edf288e3f1688913aa4dbdf2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a85505961edf288e3f1688913aa4dbdf2">MotorInscripcion_DesencolarMateria</a> (MotorInscripcion *motor, char *clave_out, size_t size)</td></tr>
+<tr class="memdesc:a85505961edf288e3f1688913aa4dbdf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrae la primera asignatura al frente de la cola FIFO para planificarla.  <br /></td></tr>
+<tr class="memitem:a07bf3c9a2d68d8f2eff77ea0e08bdb18" id="r_a07bf3c9a2d68d8f2eff77ea0e08bdb18"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a07bf3c9a2d68d8f2eff77ea0e08bdb18">MotorInscripcion_QuitarMateriaDeCola</a> (MotorInscripcion *motor, const char *clave_materia)</td></tr>
+<tr class="memdesc:a07bf3c9a2d68d8f2eff77ea0e08bdb18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una clave específica de la cola de materias sin alterar el orden relativo del resto.  <br /></td></tr>
+<tr class="memitem:abcca15b1745e471f00373bd9e3fa7227" id="r_abcca15b1745e471f00373bd9e3fa7227"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abcca15b1745e471f00373bd9e3fa7227">MotorInscripcion_LimpiarColaMaterias</a> (MotorInscripcion *motor)</td></tr>
+<tr class="memdesc:abcca15b1745e471f00373bd9e3fa7227"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vacía todas las asignaturas pendientes en la cola de planificación.  <br /></td></tr>
+<tr class="memitem:a3b8c0f69aa085a12707f5baa658d1fdf" id="r_a3b8c0f69aa085a12707f5baa658d1fdf"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a3b8c0f69aa085a12707f5baa658d1fdf">MotorInscripcion_GetCantidadMateriasEnCola</a> (const MotorInscripcion *motor)</td></tr>
+<tr class="memdesc:a3b8c0f69aa085a12707f5baa658d1fdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la cantidad de asignaturas pendientes en la cola FIFO.  <br /></td></tr>
+<tr class="memitem:a5aa17b7225379bcf2b44862df9658937" id="r_a5aa17b7225379bcf2b44862df9658937"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#a5aa17b7225379bcf2b44862df9658937">MotorInscripcion_PeekSiguienteMateria</a> (const MotorInscripcion *motor)</td></tr>
+<tr class="memdesc:a5aa17b7225379bcf2b44862df9658937"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta la clave de la asignatura ubicada al frente de la cola sin extraerla.  <br /></td></tr>
+<tr class="memitem:ab228904624c04640e3ceea9e7a4caf03" id="r_ab228904624c04640e3ceea9e7a4caf03"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ab228904624c04640e3ceea9e7a4caf03">MotorInscripcion_ObtenerColaMaterias</a> (MotorInscripcion *motor, const char **claves_out, size_t max_items)</td></tr>
+<tr class="memdesc:ab228904624c04640e3ceea9e7a4caf03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia en un arreglo las claves almacenadas en la cola respetando su orden FIFO.  <br /></td></tr>
 <tr class="memitem:a876ddb6fbe9c80b1ea9dc4f567c8ab55" id="r_a876ddb6fbe9c80b1ea9dc4f567c8ab55"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a876ddb6fbe9c80b1ea9dc4f567c8ab55">MotorInscripcion_AgregarFranjaBloqueada</a> (MotorInscripcion *motor, <a class="el" href="_grupo_8h.html#ad2af364bd0563ea46339b80632e84ace">DiaSemana</a> dia, int hora_ini, int min_ini, int hora_fin, int min_fin)</td></tr>
 <tr class="memdesc:a876ddb6fbe9c80b1ea9dc4f567c8ab55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una franja horaria no disponible (ej. trabajo, traslado o comida) para filtrar grupos.  <br /></td></tr>
 <tr class="memitem:a823a9da511b38ddaa58522026dfbfdac" id="r_a823a9da511b38ddaa58522026dfbfdac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a823a9da511b38ddaa58522026dfbfdac">MotorInscripcion_LimpiarFranjasBloqueadas</a> (MotorInscripcion *motor)</td></tr>
-<tr class="memdesc:a823a9da511b38ddaa58522026dfbfdac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina todas las franjas horarias bloqueadas configuradas por el alumno.  <br /></td></tr>
+<tr class="memdesc:a823a9da511b38ddaa58522026dfbfdac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina todas las franjas horarias bloqueadas configuradas por el estudiante.  <br /></td></tr>
 <tr class="memitem:a6e7f36fd62e2d4c87056657cc9ca4fd8" id="r_a6e7f36fd62e2d4c87056657cc9ca4fd8"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a6e7f36fd62e2d4c87056657cc9ca4fd8">MotorInscripcion_GetCantidadFranjasBloqueadas</a> (const MotorInscripcion *motor)</td></tr>
 <tr class="memdesc:a6e7f36fd62e2d4c87056657cc9ca4fd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la cantidad de franjas horarias bloqueadas configuradas.  <br /></td></tr>
+<tr class="memitem:a0af002b9264d0d0fb32aa382c16bf477" id="r_a0af002b9264d0d0fb32aa382c16bf477"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0af002b9264d0d0fb32aa382c16bf477">MotorInscripcion_GetFranjaBloqueada</a> (const MotorInscripcion *motor, size_t index, <a class="el" href="_grupo_8h.html#ad2af364bd0563ea46339b80632e84ace">DiaSemana</a> *dia, int *hora_ini, int *min_ini, int *hora_fin, int *min_fin)</td></tr>
+<tr class="memdesc:a0af002b9264d0d0fb32aa382c16bf477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta los datos de una franja horaria bloqueada por índice (base 0).  <br /></td></tr>
 <tr class="memitem:a7f6cb35bb740e1461bdd8462278bce2d" id="r_a7f6cb35bb740e1461bdd8462278bce2d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7f6cb35bb740e1461bdd8462278bce2d">MotorInscripcion_InscribirGrupo</a> (MotorInscripcion *motor, const char *clave_materia, const char *numero_grupo)</td></tr>
-<tr class="memdesc:a7f6cb35bb740e1461bdd8462278bce2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inscribe un grupo en el horario activo validando cupo, traslapes y franjas bloqueadas, descontando un lugar del cupo y guardando la operación en la pila Deshacer.  <br /></td></tr>
+<tr class="memdesc:a7f6cb35bb740e1461bdd8462278bce2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inscribe un grupo en el horario activo validando cupo, traslapes y franjas bloqueadas, descontando un lugar del cupo, retirando la materia de la cola pendiente si estaba allí y registrando la operación en la pila Deshacer.  <br /></td></tr>
 <tr class="memitem:aed63ef2c23995b60569c18afaf94ace3" id="r_aed63ef2c23995b60569c18afaf94ace3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aed63ef2c23995b60569c18afaf94ace3">MotorInscripcion_RetirarMateria</a> (MotorInscripcion *motor, const char *clave_materia)</td></tr>
 <tr class="memdesc:aed63ef2c23995b60569c18afaf94ace3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Da de baja una materia inscrita en el horario activo, restaura su cupo en +1 y registra la acción en la pila Deshacer.  <br /></td></tr>
-<tr class="memitem:af6282602d3dd85755905e3854916737c" id="r_af6282602d3dd85755905e3854916737c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af6282602d3dd85755905e3854916737c">MotorInscripcion_Deshacer</a> (MotorInscripcion *motor)</td></tr>
-<tr class="memdesc:af6282602d3dd85755905e3854916737c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revierte la última inscripción o baja realizada en el horario activo (Pop de la pila).  <br /></td></tr>
+<tr class="memitem:ada5e2cb2a65e738aeed0a7b1fcb79a88" id="r_ada5e2cb2a65e738aeed0a7b1fcb79a88"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ada5e2cb2a65e738aeed0a7b1fcb79a88">MotorInscripcion_Deshacer</a> (MotorInscripcion *motor, char *descripcion_out, size_t size)</td></tr>
+<tr class="memdesc:ada5e2cb2a65e738aeed0a7b1fcb79a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revierte la última inscripción o baja realizada (Pop de historial_undo y Push a historial_redo).  <br /></td></tr>
+<tr class="memitem:a2dd06cec526d8b060699a9c21b9154fc" id="r_a2dd06cec526d8b060699a9c21b9154fc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2dd06cec526d8b060699a9c21b9154fc">MotorInscripcion_Rehacer</a> (MotorInscripcion *motor, char *descripcion_out, size_t size)</td></tr>
+<tr class="memdesc:a2dd06cec526d8b060699a9c21b9154fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reaplica la última acción deshecha (Pop de historial_redo y Push a historial_undo).  <br /></td></tr>
 <tr class="memitem:aa43d903afa07b0943f582df6f59152db" id="r_aa43d903afa07b0943f582df6f59152db"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa43d903afa07b0943f582df6f59152db">MotorInscripcion_PuedeDeshacer</a> (const MotorInscripcion *motor)</td></tr>
 <tr class="memdesc:aa43d903afa07b0943f582df6f59152db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si existen operaciones disponibles para revertir en la pila Deshacer.  <br /></td></tr>
+<tr class="memitem:adc9494a0d79208de964e8ea82e8b3eb6" id="r_adc9494a0d79208de964e8ea82e8b3eb6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adc9494a0d79208de964e8ea82e8b3eb6">MotorInscripcion_PuedeRehacer</a> (const MotorInscripcion *motor)</td></tr>
+<tr class="memdesc:adc9494a0d79208de964e8ea82e8b3eb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si existen operaciones disponibles para reaplicar en la pila Rehacer.  <br /></td></tr>
+<tr class="memitem:a25c16dfa5ea147e53271ac483df7feb1" id="r_a25c16dfa5ea147e53271ac483df7feb1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a25c16dfa5ea147e53271ac483df7feb1">MotorInscripcion_PeekUndo</a> (const MotorInscripcion *motor, char *buffer, size_t size)</td></tr>
+<tr class="memdesc:a25c16dfa5ea147e53271ac483df7feb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene una descripción breve de la próxima acción que se revertirá con Deshacer.  <br /></td></tr>
+<tr class="memitem:a9d52e17b9486777625b63b2d2d408b7e" id="r_a9d52e17b9486777625b63b2d2d408b7e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9d52e17b9486777625b63b2d2d408b7e">MotorInscripcion_PeekRedo</a> (const MotorInscripcion *motor, char *buffer, size_t size)</td></tr>
+<tr class="memdesc:a9d52e17b9486777625b63b2d2d408b7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene una descripción breve de la próxima acción que se reaplicará con Rehacer.  <br /></td></tr>
 <tr class="memitem:a8bd145e5d29dd939e849206c6eeb15b8" id="r_a8bd145e5d29dd939e849206c6eeb15b8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8bd145e5d29dd939e849206c6eeb15b8">MotorInscripcion_AplicarPropuesta</a> (MotorInscripcion *motor, const HorarioAlumno *propuesta)</td></tr>
-<tr class="memdesc:a8bd145e5d29dd939e849206c6eeb15b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adopta una propuesta generada por Backtracking como el horario activo del alumno actual, actualizando los cupos correspondientes y limpiando el historial Deshacer.  <br /></td></tr>
+<tr class="memdesc:a8bd145e5d29dd939e849206c6eeb15b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adopta una propuesta generada por Backtracking como el horario activo del estudiante, actualizando los cupos correspondientes y limpiando los historiales Undo/Redo.  <br /></td></tr>
 <tr class="memitem:acae6620b34ca75b620def44bd7732189" id="r_acae6620b34ca75b620def44bd7732189"><td class="memItemLeft">DLL *&#160;</td><td class="memItemRight"><a class="el" href="#acae6620b34ca75b620def44bd7732189">MotorInscripcion_GenerarHorariosBacktracking</a> (const MotorInscripcion *motor, const char *const *claves_materias, size_t num_materias, size_t max_resultados)</td></tr>
 <tr class="memdesc:acae6620b34ca75b620def44bd7732189"><td class="mdescLeft">&#160;</td><td class="mdescRight">Genera todas las combinaciones válidas de horarios sin traslapes ni choque con franjas bloqueadas para un conjunto de claves de materias mediante Backtracking recursivo.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementación privada del TAD <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a> y el algoritmo de Backtracking. </p>
+<div class="textblock"><p>Implementación privada del TAD <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a> y el algoritmo de Backtracking. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a876ddb6fbe9c80b1ea9dc4f567c8ab55" name="a876ddb6fbe9c80b1ea9dc4f567c8ab55"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a876ddb6fbe9c80b1ea9dc4f567c8ab55">&#9670;&#160;</a></span>MotorInscripcion_AgregarFranjaBloqueada()</h2>
@@ -201,7 +220,7 @@ Functions</h2></td></tr>
 <p>Registra una franja horaria no disponible (ej. trabajo, traslado o comida) para filtrar grupos. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
     <tr><td class="paramname">dia</td><td>Día de la semana a bloquear. </td></tr>
     <tr><td class="paramname">hora_ini</td><td>Hora de inicio (0 a 23). </td></tr>
     <tr><td class="paramname">min_ini</td><td>Minuto de inicio (0 a 59). </td></tr>
@@ -233,41 +252,15 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Adopta una propuesta generada por Backtracking como el horario activo del alumno actual, actualizando los cupos correspondientes y limpiando el historial Deshacer. </p>
+<p>Adopta una propuesta generada por Backtracking como el horario activo del estudiante, actualizando los cupos correspondientes y limpiando los historiales Undo/Redo. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
     <tr><td class="paramname">propuesta</td><td>Puntero constante al <a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a> elegido por el usuario. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true si se aplicó correctamente; false si no hay alumno activo o algún grupo perdió cupo. </dd></dl>
-
-</div>
-</div>
-<a id="a5a5f9566e9ee6bf99b5c1472e3e621ea" name="a5a5f9566e9ee6bf99b5c1472e3e621ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a5f9566e9ee6bf99b5c1472e3e621ea">&#9670;&#160;</a></span>MotorInscripcion_AtenderSiguienteAlumno()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">HorarioAlumno * MotorInscripcion_AtenderSiguienteAlumno </td>
-          <td>(</td>
-          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Atiende al siguiente alumno al frente de la cola FIFO convirtiéndolo en el horario activo. Reinicia la pila de historial Deshacer para la nueva sesión. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Puntero al <a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a> activo recién atendido, o NULL si la cola está vacía. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se aplicó correctamente; false si algún grupo perdió cupo. </dd></dl>
 
 </div>
 </div>
@@ -286,18 +279,55 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Libera todos los recursos internos del motor (cola, pila y horario activo) y anula el puntero. </p>
+<p>Libera todos los recursos internos del motor (cola, pilas y horario) y anula el puntero. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Doble puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a> a destruir. </td></tr>
+    <tr><td class="paramname">motor</td><td>Doble puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a> a destruir. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="af6282602d3dd85755905e3854916737c" name="af6282602d3dd85755905e3854916737c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6282602d3dd85755905e3854916737c">&#9670;&#160;</a></span>MotorInscripcion_Deshacer()</h2>
+<a id="a85505961edf288e3f1688913aa4dbdf2" name="a85505961edf288e3f1688913aa4dbdf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85505961edf288e3f1688913aa4dbdf2">&#9670;&#160;</a></span>MotorInscripcion_DesencolarMateria()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_DesencolarMateria </td>
+          <td>(</td>
+          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>clave_out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Extrae la primera asignatura al frente de la cola FIFO para planificarla. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">clave_out</td><td>Búfer opcional donde se copia la clave extraída (puede ser NULL). </td></tr>
+    <tr><td class="paramname">size</td><td>Tamaño del búfer clave_out. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se desencoló una asignatura; false si la cola estaba vacía. </dd></dl>
+
+</div>
+</div>
+<a id="ada5e2cb2a65e738aeed0a7b1fcb79a88" name="ada5e2cb2a65e738aeed0a7b1fcb79a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5e2cb2a65e738aeed0a7b1fcb79a88">&#9670;&#160;</a></span>MotorInscripcion_Deshacer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -305,16 +335,27 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">bool MotorInscripcion_Deshacer </td>
           <td>(</td>
-          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span></td><td>)</td>
+          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>descripcion_out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Revierte la última inscripción o baja realizada en el horario activo (Pop de la pila). </p>
+<p>Revierte la última inscripción o baja realizada (Pop de historial_undo y Push a historial_redo). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">descripcion_out</td><td>Búfer opcional para describir la acción revertida (puede ser NULL). </td></tr>
+    <tr><td class="paramname">size</td><td>Tamaño del búfer descripcion_out. </td></tr>
   </table>
   </dd>
 </dl>
@@ -322,34 +363,34 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a32d413e4fcd86abf02d0b4846db42534" name="a32d413e4fcd86abf02d0b4846db42534"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32d413e4fcd86abf02d0b4846db42534">&#9670;&#160;</a></span>MotorInscripcion_EncolarAlumno()</h2>
+<a id="a3097efb71118f4014c976ebed2deb13d" name="a3097efb71118f4014c976ebed2deb13d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3097efb71118f4014c976ebed2deb13d">&#9670;&#160;</a></span>MotorInscripcion_EncolarMateria()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool MotorInscripcion_EncolarAlumno </td>
+          <td class="memname">bool MotorInscripcion_EncolarMateria </td>
           <td>(</td>
           <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>nombre_alumno</em></span>&#160;)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>clave_materia</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Forma a un nuevo estudiante al final de la cola de turnos de inscripción. </p>
+<p>Agrega la clave de una asignatura al final de la cola de planificación del estudiante. Evita duplicados en la cola y materias que ya estén inscritas en el horario activo. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
-    <tr><td class="paramname">nombre_alumno</td><td>Nombre o alias del alumno que solicita turno. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">clave_materia</td><td>Clave oficial de la asignatura existente en el catálogo. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true si se encoló correctamente; false si el nombre es inválido o falla malloc. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se encoló correctamente; false si no existe, ya está inscrita o ya está en cola. </dd></dl>
 
 </div>
 </div>
@@ -385,7 +426,7 @@ Functions</h2></td></tr>
 <p>Genera todas las combinaciones válidas de horarios sin traslapes ni choque con franjas bloqueadas para un conjunto de claves de materias mediante Backtracking recursivo. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
     <tr><td class="paramname">claves_materias</td><td>Arreglo con las claves de las asignaturas deseadas. </td></tr>
     <tr><td class="paramname">num_materias</td><td>Cantidad de claves en el arreglo. </td></tr>
     <tr><td class="paramname">max_resultados</td><td>Límite máximo de combinaciones a generar (0 para obtener todas). </td></tr>
@@ -393,32 +434,6 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Nueva <a class="el" href="_d_l_l_8h.html#acaa2e2cb1645343129b35e4ce2e3f186" title="Tipo opaco que representa una Lista Doblemente Enlazada.">DLL</a> propietaria (con HorarioAlumno_DestroyVoid) que contiene los horarios válidos. El llamador debe liberar la lista resultante con <a class="el" href="_d_l_l_8h.html#a917641cdb8d61dbd9d1fd5390fcabf79" title="Libera todos los nodos de la lista y la estructura misma, anulando el puntero.">DLL_Delete()</a>. </dd></dl>
-
-</div>
-</div>
-<a id="ac33c3f30f30df063def753b8f3c42e41" name="ac33c3f30f30df063def753b8f3c42e41"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac33c3f30f30df063def753b8f3c42e41">&#9670;&#160;</a></span>MotorInscripcion_GetCantidadEnCola()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">size_t MotorInscripcion_GetCantidadEnCola </td>
-          <td>(</td>
-          <td class="paramtype">const MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Obtiene la cantidad de alumnos esperando en la cola de turnos. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Número de alumnos en espera. </dd></dl>
 
 </div>
 </div>
@@ -440,11 +455,98 @@ Functions</h2></td></tr>
 <p>Obtiene la cantidad de franjas horarias bloqueadas configuradas. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Número de restricciones horarias activas. </dd></dl>
+
+</div>
+</div>
+<a id="a3b8c0f69aa085a12707f5baa658d1fdf" name="a3b8c0f69aa085a12707f5baa658d1fdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b8c0f69aa085a12707f5baa658d1fdf">&#9670;&#160;</a></span>MotorInscripcion_GetCantidadMateriasEnCola()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t MotorInscripcion_GetCantidadMateriasEnCola </td>
+          <td>(</td>
+          <td class="paramtype">const MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la cantidad de asignaturas pendientes en la cola FIFO. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Número de materias en cola. </dd></dl>
+
+</div>
+</div>
+<a id="a0af002b9264d0d0fb32aa382c16bf477" name="a0af002b9264d0d0fb32aa382c16bf477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0af002b9264d0d0fb32aa382c16bf477">&#9670;&#160;</a></span>MotorInscripcion_GetFranjaBloqueada()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_GetFranjaBloqueada </td>
+          <td>(</td>
+          <td class="paramtype">const MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_grupo_8h.html#ad2af364bd0563ea46339b80632e84ace">DiaSemana</a> *</td>          <td class="paramname"><span class="paramname"><em>dia</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>hora_ini</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>min_ini</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>hora_fin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>min_fin</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta los datos de una franja horaria bloqueada por índice (base 0). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">index</td><td>Índice de la franja bloqueada. </td></tr>
+    <tr><td class="paramname">dia</td><td>Puntero de salida para el día (puede ser NULL). </td></tr>
+    <tr><td class="paramname">hora_ini</td><td>Puntero de salida para hora de inicio (puede ser NULL). </td></tr>
+    <tr><td class="paramname">min_ini</td><td>Puntero de salida para minuto de inicio (puede ser NULL). </td></tr>
+    <tr><td class="paramname">hora_fin</td><td>Puntero de salida para hora de término (puede ser NULL). </td></tr>
+    <tr><td class="paramname">min_fin</td><td>Puntero de salida para minuto de término (puede ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si el índice es válido; false en caso contrario. </dd></dl>
 
 </div>
 </div>
@@ -463,14 +565,14 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Obtiene el horario del alumno que está siendo atendido actualmente. </p>
+<p>Obtiene el horario activo del estudiante. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Puntero al <a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a> activo, o NULL si aún no se atiende a nadie. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntero al <a class="el" href="_horario_alumno_8h.html#af9925b1fc4c5d74296365c0c48011c91" title="Tipo opaco que representa una propuesta de inscripción de un estudiante.">HorarioAlumno</a> activo, o NULL si motor es NULL. </dd></dl>
 
 </div>
 </div>
@@ -498,16 +600,41 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inscribe un grupo en el horario activo validando cupo, traslapes y franjas bloqueadas, descontando un lugar del cupo y guardando la operación en la pila Deshacer. </p>
+<p>Inscribe un grupo en el horario activo validando cupo, traslapes y franjas bloqueadas, descontando un lugar del cupo, retirando la materia de la cola pendiente si estaba allí y registrando la operación en la pila Deshacer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
     <tr><td class="paramname">clave_materia</td><td>Clave de la materia a inscribir. </td></tr>
     <tr><td class="paramname">numero_grupo</td><td>Número de grupo elegido. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true si la inscripción fue exitosa; false si no hay horario activo, no hay cupo, hay traslape, choca con franja bloqueada o la materia ya está inscrita. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si la inscripción fue exitosa; false si no hay cupo, hay traslape, choca con franja bloqueada o la materia ya está inscrita. </dd></dl>
+
+</div>
+</div>
+<a id="abcca15b1745e471f00373bd9e3fa7227" name="abcca15b1745e471f00373bd9e3fa7227"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcca15b1745e471f00373bd9e3fa7227">&#9670;&#160;</a></span>MotorInscripcion_LimpiarColaMaterias()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MotorInscripcion_LimpiarColaMaterias </td>
+          <td>(</td>
+          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Vacía todas las asignaturas pendientes en la cola de planificación. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -526,10 +653,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina todas las franjas horarias bloqueadas configuradas por el alumno. </p>
+<p>Elimina todas las franjas horarias bloqueadas configuradas por el estudiante. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
   </table>
   </dd>
 </dl>
@@ -558,18 +685,92 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Puntero al nuevo <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>, o NULL si catalogo es NULL o falla malloc. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntero al nuevo <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>, o NULL si catalogo es NULL o falla malloc. </dd></dl>
 
 </div>
 </div>
-<a id="aadaeb0df9c19d882717a7225fb11ed34" name="aadaeb0df9c19d882717a7225fb11ed34"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aadaeb0df9c19d882717a7225fb11ed34">&#9670;&#160;</a></span>MotorInscripcion_PeekSiguienteAlumno()</h2>
+<a id="ab228904624c04640e3ceea9e7a4caf03" name="ab228904624c04640e3ceea9e7a4caf03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab228904624c04640e3ceea9e7a4caf03">&#9670;&#160;</a></span>MotorInscripcion_ObtenerColaMaterias()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const char * MotorInscripcion_PeekSiguienteAlumno </td>
+          <td class="memname">size_t MotorInscripcion_ObtenerColaMaterias </td>
+          <td>(</td>
+          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char **</td>          <td class="paramname"><span class="paramname"><em>claves_out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_items</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copia en un arreglo las claves almacenadas en la cola respetando su orden FIFO. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">claves_out</td><td>Arreglo de salida de punteros constantes a las claves. </td></tr>
+    <tr><td class="paramname">max_items</td><td>Capacidad máxima del arreglo claves_out. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Cantidad de claves copiadas al arreglo. </dd></dl>
+
+</div>
+</div>
+<a id="a9d52e17b9486777625b63b2d2d408b7e" name="a9d52e17b9486777625b63b2d2d408b7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d52e17b9486777625b63b2d2d408b7e">&#9670;&#160;</a></span>MotorInscripcion_PeekRedo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_PeekRedo </td>
+          <td>(</td>
+          <td class="paramtype">const MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene una descripción breve de la próxima acción que se reaplicará con Rehacer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">buffer</td><td>Búfer de destino. </td></tr>
+    <tr><td class="paramname">size</td><td>Tamaño máximo del búfer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si existe una acción en el tope de Redo; false si está vacío. </dd></dl>
+
+</div>
+</div>
+<a id="a5aa17b7225379bcf2b44862df9658937" name="a5aa17b7225379bcf2b44862df9658937"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5aa17b7225379bcf2b44862df9658937">&#9670;&#160;</a></span>MotorInscripcion_PeekSiguienteMateria()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * MotorInscripcion_PeekSiguienteMateria </td>
           <td>(</td>
           <td class="paramtype">const MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span></td><td>)</td>
           <td></td>
@@ -577,14 +778,51 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Consulta el nombre del alumno que está al frente de la cola sin desencolarlo. </p>
+<p>Consulta la clave de la asignatura ubicada al frente de la cola sin extraerla. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Nombre del siguiente alumno, o "" si la cola está vacía. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Cadena constante con la clave al frente, o "" si la cola está vacía. </dd></dl>
+
+</div>
+</div>
+<a id="a25c16dfa5ea147e53271ac483df7feb1" name="a25c16dfa5ea147e53271ac483df7feb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25c16dfa5ea147e53271ac483df7feb1">&#9670;&#160;</a></span>MotorInscripcion_PeekUndo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_PeekUndo </td>
+          <td>(</td>
+          <td class="paramtype">const MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene una descripción breve de la próxima acción que se revertirá con Deshacer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">buffer</td><td>Búfer de destino. </td></tr>
+    <tr><td class="paramname">size</td><td>Tamaño máximo del búfer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si existe una acción en el tope de Undo; false si está vacío. </dd></dl>
 
 </div>
 </div>
@@ -606,11 +844,136 @@ Functions</h2></td></tr>
 <p>Indica si existen operaciones disponibles para revertir en la pila Deshacer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true si se puede deshacer; false en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="adc9494a0d79208de964e8ea82e8b3eb6" name="adc9494a0d79208de964e8ea82e8b3eb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc9494a0d79208de964e8ea82e8b3eb6">&#9670;&#160;</a></span>MotorInscripcion_PuedeRehacer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_PuedeRehacer </td>
+          <td>(</td>
+          <td class="paramtype">const MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica si existen operaciones disponibles para reaplicar en la pila Rehacer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero constante al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se puede rehacer; false en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="a07bf3c9a2d68d8f2eff77ea0e08bdb18" name="a07bf3c9a2d68d8f2eff77ea0e08bdb18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07bf3c9a2d68d8f2eff77ea0e08bdb18">&#9670;&#160;</a></span>MotorInscripcion_QuitarMateriaDeCola()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_QuitarMateriaDeCola </td>
+          <td>(</td>
+          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>clave_materia</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina una clave específica de la cola de materias sin alterar el orden relativo del resto. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">clave_materia</td><td>Clave de la asignatura a retirar de la cola. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se encontró y eliminó; false en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="a2dd06cec526d8b060699a9c21b9154fc" name="a2dd06cec526d8b060699a9c21b9154fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dd06cec526d8b060699a9c21b9154fc">&#9670;&#160;</a></span>MotorInscripcion_Rehacer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_Rehacer </td>
+          <td>(</td>
+          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>descripcion_out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reaplica la última acción deshecha (Pop de historial_redo y Push a historial_undo). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">descripcion_out</td><td>Búfer opcional para describir la acción reaplicada (puede ser NULL). </td></tr>
+    <tr><td class="paramname">size</td><td>Tamaño del búfer descripcion_out. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se rehízo la operación; false si no hay acciones por rehacer o perdió cupo. </dd></dl>
+
+</div>
+</div>
+<a id="a7d5413a8fcadd87e5f8d55d7c8219702" name="a7d5413a8fcadd87e5f8d55d7c8219702"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d5413a8fcadd87e5f8d55d7c8219702">&#9670;&#160;</a></span>MotorInscripcion_RenombrarAlumno()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MotorInscripcion_RenombrarAlumno </td>
+          <td>(</td>
+          <td class="paramtype">MotorInscripcion *</td>          <td class="paramname"><span class="paramname"><em>motor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>nuevo_nombre</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Actualiza el nombre del estudiante propietario del horario activo. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">nuevo_nombre</td><td>Nuevo nombre o alias del estudiante. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se actualizó correctamente; false si el nombre es inválido o falla malloc. </dd></dl>
 
 </div>
 </div>
@@ -636,7 +999,7 @@ Functions</h2></td></tr>
 <p>Da de baja una materia inscrita en el horario activo, restaura su cupo en +1 y registra la acción en la pila Deshacer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el proceso de inscripción, deshacer y generación automática.">MotorInscripcion</a>. </td></tr>
+    <tr><td class="paramname">motor</td><td>Puntero al <a class="el" href="_motor_inscripcion_8h.html#a5a6d528a2e0fc4dc9276beb7ee705e77" title="Tipo opaco que gestiona el horario del estudiante, su cola de materias pendientes,...">MotorInscripcion</a>. </td></tr>
     <tr><td class="paramname">clave_materia</td><td>Clave de la asignatura a retirar. </td></tr>
   </table>
   </dd>
