@@ -1,4 +1,3 @@
-@'
 # Planificador Académico y Generador Inteligente de Horarios (FI-UNAM)
 
 Sistema modular de consola desarrollado en **C99** para la administración de oferta académica y generación automática de horarios libres de traslapes en la Facultad de Ingeniería de la UNAM.
@@ -34,3 +33,36 @@ PlanificadorHorarios/
 ├── data/                   # Archivos CSV de persistencia local
 ├── build/                  # Ejecutable compilado
 └── Doxyfile                # Configuración de documentación automática
+```
+
+---
+
+## Compilación y Ejecución
+
+### Windows (PowerShell + MinGW/GCC)
+
+```powershell
+New-Item -ItemType Directory -Force -Path build, data | Out-Null
+gcc -Wall -Wextra -Werror -std=c99 -Iinclude src/DLL.c src/Stack.c src/Queue.c src/Profesor.c src/Materia.c src/Grupo.c src/HorarioAlumno.c src/CatalogoAcademico.c src/MotorInscripcion.c src/main.c -o build/planificador.exe
+.\build\planificador.exe
+```
+
+### Linux / macOS
+
+```bash
+mkdir -p build data
+gcc -Wall -Wextra -Werror -std=c99 -Iinclude src/*.c -o build/planificador
+./build/planificador
+```
+
+---
+
+## Documentación Técnica
+
+El proyecto cuenta con documentación generada mediante **Doxygen** y el documento de arquitectura completo en [`docs/Reporte_Hipotesis.md`](docs/Reporte_Hipotesis.md). Para regenerar el manual HTML:
+
+```bash
+doxygen Doxyfile
+```
+
+El resultado se genera en `docs/doxygen/html/index.html`.
