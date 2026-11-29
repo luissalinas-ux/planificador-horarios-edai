@@ -1,0 +1,27 @@
+var _catalogo_academico_8h =
+[
+    [ "CatalogoAcademico", "_catalogo_academico_8h.html#aebd2ed29c855b5f3d7aa85732c6bc35a", null ],
+    [ "CatalogoAcademico_AgregarGrupo", "_catalogo_academico_8h.html#aaa24d403f5d0ba3eb50c5fcf5d93cd83", null ],
+    [ "CatalogoAcademico_AgregarMateria", "_catalogo_academico_8h.html#a4607429ced872f2f327109641d4190d9", null ],
+    [ "CatalogoAcademico_AgregarProfesor", "_catalogo_academico_8h.html#a32c63981564aea124f9d332918e5c387", null ],
+    [ "CatalogoAcademico_BuscarGrupo", "_catalogo_academico_8h.html#a045663f84624097e7b04b1dae36aeb4c", null ],
+    [ "CatalogoAcademico_BuscarGruposPorNombreMateria", "_catalogo_academico_8h.html#a2b31496172178633c43e50c53104c9c5", null ],
+    [ "CatalogoAcademico_BuscarMateriaPorClave", "_catalogo_academico_8h.html#ae8dff1ffbc7b466b81009b1ae16f7bdc", null ],
+    [ "CatalogoAcademico_BuscarMateriasPorNombre", "_catalogo_academico_8h.html#a93f9d29fc88128dbc80df86921405c9f", null ],
+    [ "CatalogoAcademico_BuscarProfesor", "_catalogo_academico_8h.html#a63a1852e0b6a42aa96766fd5ca38db28", null ],
+    [ "CatalogoAcademico_CargarCSV", "_catalogo_academico_8h.html#a14f41965f85f3b53c6f1df92110ae5bd", null ],
+    [ "CatalogoAcademico_CargarDatosDemo", "_catalogo_academico_8h.html#abdf7ad04bfab86a208557b1580cc7cdc", null ],
+    [ "CatalogoAcademico_Delete", "_catalogo_academico_8h.html#a8782f4c8adaaa9343a7cd67e181a0a37", null ],
+    [ "CatalogoAcademico_EliminarGrupo", "_catalogo_academico_8h.html#a028a650d2509f31263dfbe8354af7008", null ],
+    [ "CatalogoAcademico_EliminarMateria", "_catalogo_academico_8h.html#a371b229257c4d135b51a8912723d206c", null ],
+    [ "CatalogoAcademico_GetCantidadGrupos", "_catalogo_academico_8h.html#aae590701f24e529844b733e2d04b22cd", null ],
+    [ "CatalogoAcademico_GetCantidadMaterias", "_catalogo_academico_8h.html#aa18898c218ae105255c58fad7481a4ee", null ],
+    [ "CatalogoAcademico_GetCantidadProfesores", "_catalogo_academico_8h.html#aa61f66b877f0685368e9e5cbc5d79810", null ],
+    [ "CatalogoAcademico_GetGrupoAt", "_catalogo_academico_8h.html#a2b70d50c701afef4b6ba294f1c8c0b16", null ],
+    [ "CatalogoAcademico_GetMateriaAt", "_catalogo_academico_8h.html#ab7b7dfcee312ba597ec1f3d58e2da372", null ],
+    [ "CatalogoAcademico_GetProfesorAt", "_catalogo_academico_8h.html#ab53ca0fdddbd734fdb0bdb781cd5222a", null ],
+    [ "CatalogoAcademico_GuardarCSV", "_catalogo_academico_8h.html#afe15d4c2619ecfe25de161d284b3a8d7", null ],
+    [ "CatalogoAcademico_Limpiar", "_catalogo_academico_8h.html#af11835ca05359ecf30e5fcd4e2025121", null ],
+    [ "CatalogoAcademico_New", "_catalogo_academico_8h.html#aa27a940d2f0fddba331f3587c72a40fa", null ],
+    [ "CatalogoAcademico_ObtenerGruposDeMateria", "_catalogo_academico_8h.html#a44c38541c5710dcd1d42795b6f7b0319", null ]
+];

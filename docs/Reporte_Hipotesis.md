@@ -27,7 +27,7 @@ En la Facultad de Ingeniería de la UNAM, cada inicio de semestre miles de estud
 
 Ante esta problemática de carácter social dentro de nuestra comunidad universitaria, el equipo desarrollará un **Planificador Académico y Generador Inteligente de Horarios Universitarios** mediante una aplicación de consola modular. El propósito central consiste en sustituir la planeación manual por un sistema local capaz de administrar el catálogo semestral de asignaturas, grupos y docentes, permitir al estudiante construir o deshacer selecciones paso a paso y generar automáticamente todas las combinaciones válidas de horarios libres de traslapes según sus preferencias de créditos y disponibilidad horaria. Con ello, la comunidad estudiantil de la Facultad de Ingeniería obtendrá una herramienta gratuita, rápida y confiable que reduce el estrés previo a las inscripciones y optimiza el aprovechamiento de su tiempo académico.
 
-El desarrollo del proyecto se llevará a cabo durante un periodo estimado de cuatro semanas dentro del semestre en curso, utilizando infraestructura tecnológica de costo cero basada en software libre y herramientas estándar de desarrollo en lenguaje C, control de versiones con Git y gestión colaborativa en la nube. Al tratarse de un proyecto de impacto social y académico orientado al bienestar estudiantil, no se persiguen ganancias comerciales directas ni cobros por licencia; su retorno de valor radica en el ahorro de tiempo para los alumnos y en su potencial adopción como herramienta de apoyo por consejeros académicos o agrupaciones estudiantiles. A lo largo de su construcción, los integrantes del equipo consolidarán un aprendizaje significativo al conectar los fundamentos teóricos de abstracción de datos, manejo dinámico de memoria, diseño modular y algoritmos de búsqueda exhaustiva con poda (Backtracking) en un producto de ingeniería funcional y verificable.
+El desarrollo del proyecto se llevará a cabo el semestre en curso, utilizando infraestructura tecnológica de costo cero basada en software libre y herramientas estándar de desarrollo en lenguaje C, control de versiones con Git y gestión colaborativa en la nube. Al tratarse de un proyecto de impacto social y académico orientado al bienestar estudiantil, no se persiguen ganancias comerciales directas ni cobros por licencia; su retorno de valor radica en el ahorro de tiempo para los alumnos y en su potencial adopción como herramienta de apoyo por consejeros académicos o agrupaciones estudiantiles. A lo largo de su construcción, los integrantes del equipo consolidarán un aprendizaje significativo al conectar los fundamentos teóricos de abstracción de datos, manejo dinámico de memoria, diseño modular y algoritmos de búsqueda exhaustiva con poda (Backtracking) en un producto de ingeniería funcional y verificable.
 
 ---
 
@@ -57,7 +57,7 @@ El usuario promedio del sistema es un estudiante de licenciatura de la Facultad 
 ### 3.2 Flujo de interacción (Entradas y Salidas)
 1. **Inicio y carga de información:** Al abrir el programa, el sistema carga automáticamente la información académica previamente registrada (asignaturas, docentes y grupos disponibles con sus días, horarios, créditos y cupos).
 2. **Administración del catálogo (Modo Gestión):** El usuario puede dar de alta nuevas materias, registrar profesores, abrir grupos con sus respectivos horarios o modificar y eliminar registros existentes. Cada cambio queda guardado automáticamente para futuras sesiones.
-3. **Armado manual asistido:** El alumno selecciona una por una las asignaturas o grupos que desea cursar. El sistema valida al instante que el grupo tenga cupo, que no exista empalme con las materias ya elegidas y que no se exceda el límite de créditos. Si el alumno se equivoca o cambia de opinión, puede deshacer su última elección con una sola opción.
+3. **Armado manual asistido:** El alumno selecciona una por una las asignaturas o grupos que desea cursar. El sistema valida al instante que el grupo tenga cupo, que no exista empalme con las materias ya elegidas. Si el alumno se equivoca o cambia de opinión, puede deshacer su última elección con una sola opción.
 4. **Generación automática de horarios:** El alumno indica qué asignaturas desea inscribir en el semestre, su límite máximo de créditos y, opcionalmente, qué días o franjas horarias necesita mantener libres. El sistema procesa las combinaciones posibles y presenta en pantalla todas las opciones de horario válidas encontradas, permitiendo guardar la favorita en un archivo de reporte legible.
 
 ### 3.3 Boceto de la interfaz en consola
@@ -86,10 +86,10 @@ La arquitectura lógica del sistema separa estrictamente la interfaz de usuario 
 
 ### 4.1 Tipos Abstractos de Datos (TAD) de Entidad
 Cada concepto fundamental del dominio se modela como un TAD independiente con estado privado y operaciones bien definidas:
-* **TAD `Profesor`:** Encapsula el número de trabajador, nombre completo y grado académico del docente. Provee operaciones de creación, consulta, actualización, destrucción y serialización.
-* **TAD `Materia`:** Encapsula la clave oficial de asignatura (ej. `1321`), nombre, semestre sugerido y número de créditos. Provee operaciones de consulta, validación y comparación.
+* **TAD `Profesor`:** Encapsula el nombre completo. Provee operaciones de creación, consulta, actualización, destrucción y serialización.
+* **TAD `Materia`:** Encapsula la clave oficial de asignatura (ej. `1321`), nombre, y número de créditos. Provee operaciones de consulta, validación y comparación.
 * **TAD `Grupo`:** Encapsula el número de grupo, clave de la materia asociada, identificador del profesor titular, cupo disponible y una colección de bloques horarios (día de la semana, hora de inicio y hora de fin). Incluye operaciones para detectar traslapes directos contra otro grupo.
-* **TAD `HorarioAlumno`:** Representa una propuesta de inscripción para un estudiante (número de cuenta, nombre, lista de grupos seleccionados y total de créditos acumulados). Permite agregar/retirar grupos, verificar compatibilidad horaria y formatear la tira de materias.
+* **TAD `HorarioAlumno`:** Representa una propuesta de inscripción para un estudiante (nombre, lista de grupos seleccionados y total de créditos acumulados). Permite agregar/retirar grupos, verificar compatibilidad horaria y formatear la tira de materias.
 
 ### 4.2 Estructuras de Datos Base (Implementadas sobre Listas Doblemente Enlazadas)
 Para gestionar colecciones dinámicas de tamaño variable sin desperdicio de memoria, se emplean tres estructuras genéricas construidas todas sobre el mecanismo de **Lista Doblemente Enlazada**:
@@ -103,9 +103,9 @@ El núcleo de la lógica de negocio reside en dos TADs orquestadores cuyas inter
 2. **TAD `MotorInscripcion`:** Coordina el proceso de planeación del estudiante. Integra la cola de turnos de atención, el horario en construcción, la pila de historial para revertir decisiones y el motor algorítmico de generación automática de horarios.
 
 ### 4.4 Algoritmos Principales
-* **Búsqueda Lineal Parametrizada:** Localiza materias por clave o nombre, profesores por identificador y grupos por clave de asignatura dentro de las listas doblemente enlazadas.
+* **Búsqueda Lineal Parametrizada:** Localiza materias por clave o nombre, profesores por nombre y grupos por clave de asignatura dentro de las listas doblemente enlazadas.
 * **Ordenamiento por Inserción / Burbuja sobre LDE:** Mantiene ordenados los catálogos por clave de asignatura o número de grupo tras cada inserción o eliminación.
-* **Backtracking (Búsqueda con Retroceso) para Generación de Horarios:** Dado un conjunto de $N$ materias objetivo, un límite máximo de créditos y una máscara de horas bloqueadas por el estudiante, el algoritmo construye recursivamente un árbol de decisiones nivel por nivel (una materia por nivel):
+* **Backtracking (Búsqueda con Retroceso) para Generación de Horarios:** Dado un conjunto de N materias objetivo, y una máscara de horas bloqueadas por el estudiante, el algoritmo construye recursivamente un árbol de decisiones nivel por nivel (una materia por nivel):
   1. Selecciona un grupo candidato de la materia actual.
   2. **Poda temprana:** Verifica si el grupo tiene cupo, si no se traslapa con ningún grupo ya incluido en la rama actual, si no invade horas bloqueadas por el usuario y si no rebasa el límite de créditos. Si falla alguna condición, descarta esa rama de inmediato.
   3. Si es válido, incorpora el grupo a la solución parcial y avanza recursivamente a la siguiente materia.
