@@ -265,6 +265,50 @@ Grupo* CatalogoAcademico_AgregarGrupo(CatalogoAcademico* cat, const char* clave_
     return grupo;
 }
 
+static size_t contar_dias_habiles_grupo(const Grupo* grupo) {
+    size_t nb = Grupo_GetCantidadBloques(grupo);
+    size_t i = 0;
+    size_t count = 0;
+
+    for (i = 0; i < nb; ++i) {
+        DiaSemana dia = DIA_LUNES;
+        if (Grupo_GetBloque(grupo, i, &dia, NULL, NULL, NULL, NULL)) {
+            if (dia >= DIA_LUNES && dia <= DIA_VIERNES) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+bool CatalogoAcademico_ValidarConsistenciaDiasGrupo(const CatalogoAcademico* cat,
+                                                    const Grupo* grupo) {
+    size_t n = 0;
+    size_t i = 0;
+    size_t dias_nuevo = 0;
+    const char* clave = NULL;
+
+    if (!cat || !grupo || Grupo_GetCantidadBloques(grupo) == 0) {
+        return false;
+    }
+
+    clave = Grupo_GetClaveMateria(grupo);
+    dias_nuevo = contar_dias_habiles_grupo(grupo);
+    n = DLL_Size(cat->grupos);
+
+    for (i = 0; i < n; ++i) {
+        const Grupo* existente = (const Grupo*)DLL_GetAt(cat->grupos, i);
+        if (existente != grupo &&
+            strcmp(Grupo_GetClaveMateria(existente), clave) == 0 &&
+            Grupo_GetCantidadBloques(existente) > 0) {
+            size_t dias_existente = contar_dias_habiles_grupo(existente);
+            return (dias_nuevo == dias_existente);
+        }
+    }
+
+    return true;
+}
+
 Grupo* CatalogoAcademico_BuscarGrupo(CatalogoAcademico* cat, const char* clave_materia,
                                      const char* numero_grupo) {
     size_t n = 0;
@@ -470,7 +514,8 @@ bool CatalogoAcademico_CargarCSV(CatalogoAcademico* cat, const char* ruta_materi
         if (g) {
             if (CatalogoAcademico_BuscarMateriaPorClave(cat, Grupo_GetClaveMateria(g)) != NULL &&
                 CatalogoAcademico_BuscarGrupo(cat, Grupo_GetClaveMateria(g),
-                                              Grupo_GetNumero(g)) == NULL) {
+                                              Grupo_GetNumero(g)) == NULL &&
+                CatalogoAcademico_ValidarConsistenciaDiasGrupo(cat, g)) {
                 if (CatalogoAcademico_BuscarProfesor(cat, Grupo_GetProfesor(g)) == NULL) {
                     CatalogoAcademico_AgregarProfesor(cat, Grupo_GetProfesor(g));
                 }
@@ -508,7 +553,7 @@ bool CatalogoAcademico_CargarDatosDemo(CatalogoAcademico* cat) {
         return false;
     }
 
-    /* Grupos de Estructura de Datos y Algoritmos I (1321) */
+    /* Grupos de Estructura de Datos y Algoritmos I (1321) -> 2 dias (Lun-Vie) */
     g = CatalogoAcademico_AgregarGrupo(cat, "1321", "01", "M.I. Laura Mendoza Ruiz", 15);
     if (!g) return false;
     Grupo_AgregarBloque(g, DIA_LUNES, 7, 0, 9, 0);
@@ -524,19 +569,20 @@ bool CatalogoAcademico_CargarDatosDemo(CatalogoAcademico* cat) {
     Grupo_AgregarBloque(g, DIA_LUNES, 11, 0, 13, 0);
     Grupo_AgregarBloque(g, DIA_MIERCOLES, 11, 0, 13, 0);
 
-    /* Grupos de Calculo Vectorial (1322) */
+    /* Grupos de Calculo Vectorial (1322) -> 3 dias (Lun-Mie-Vie) en todos sus grupos */
     g = CatalogoAcademico_AgregarGrupo(cat, "1322", "01", "Dr. Alejandro Torres Nava", 20);
     if (!g) return false;
-    Grupo_AgregarBloque(g, DIA_LUNES, 9, 0, 10, 30);
-    Grupo_AgregarBloque(g, DIA_MIERCOLES, 9, 0, 10, 30);
-    Grupo_AgregarBloque(g, DIA_VIERNES, 9, 0, 10, 30);
+    Grupo_AgregarBloque(g, DIA_LUNES, 9, 0, 11, 0);
+    Grupo_AgregarBloque(g, DIA_MIERCOLES, 9, 0, 11, 0);
+    Grupo_AgregarBloque(g, DIA_VIERNES, 9, 0, 11, 0);
 
     g = CatalogoAcademico_AgregarGrupo(cat, "1322", "02", "M.C. Sofia Paredes Cruz", 18);
     if (!g) return false;
-    Grupo_AgregarBloque(g, DIA_MARTES, 7, 0, 9, 15);
-    Grupo_AgregarBloque(g, DIA_JUEVES, 7, 0, 9, 15);
+    Grupo_AgregarBloque(g, DIA_LUNES, 13, 0, 15, 0);
+    Grupo_AgregarBloque(g, DIA_MIERCOLES, 13, 0, 15, 0);
+    Grupo_AgregarBloque(g, DIA_VIERNES, 13, 0, 15, 0);
 
-    /* Grupos de Ecuaciones Diferenciales (1323) */
+    /* Grupos de Ecuaciones Diferenciales (1323) -> 2 dias (Lun-Vie) */
     g = CatalogoAcademico_AgregarGrupo(cat, "1323", "01", "Ing. Fernando Ortiz Luna", 14);
     if (!g) return false;
     Grupo_AgregarBloque(g, DIA_MARTES, 11, 0, 13, 0);
@@ -547,7 +593,7 @@ bool CatalogoAcademico_CargarDatosDemo(CatalogoAcademico* cat) {
     Grupo_AgregarBloque(g, DIA_LUNES, 9, 0, 11, 0);
     Grupo_AgregarBloque(g, DIA_MIERCOLES, 9, 0, 11, 0);
 
-    /* Grupos de Programacion Orientada a Objetos (1324) */
+    /* Grupos de Programacion Orientada a Objetos (1324) -> 2 dias (Lun-Vie) */
     g = CatalogoAcademico_AgregarGrupo(cat, "1324", "01", "M.I. Jorge Navarro Diaz", 15);
     if (!g) return false;
     Grupo_AgregarBloque(g, DIA_LUNES, 13, 0, 15, 0);
@@ -558,11 +604,16 @@ bool CatalogoAcademico_CargarDatosDemo(CatalogoAcademico* cat) {
     Grupo_AgregarBloque(g, DIA_MARTES, 13, 0, 15, 0);
     Grupo_AgregarBloque(g, DIA_JUEVES, 13, 0, 15, 0);
 
-    /* Grupos de Algebra Lineal (1325) */
+    /* Grupos de Algebra Lineal (1325) -> 2 dias (Lun-Vie) */
     g = CatalogoAcademico_AgregarGrupo(cat, "1325", "01", "Dr. Hector Rios Morales", 18);
     if (!g) return false;
-    Grupo_AgregarBloque(g, DIA_VIERNES, 7, 0, 9, 0);
-    Grupo_AgregarBloque(g, DIA_VIERNES, 11, 0, 13, 0);
+    Grupo_AgregarBloque(g, DIA_MARTES, 7, 0, 9, 0);
+    Grupo_AgregarBloque(g, DIA_JUEVES, 7, 0, 9, 0);
+
+    g = CatalogoAcademico_AgregarGrupo(cat, "1325", "02", "M.I. Daniela Cruz Reyes", 16);
+    if (!g) return false;
+    Grupo_AgregarBloque(g, DIA_LUNES, 15, 0, 17, 0);
+    Grupo_AgregarBloque(g, DIA_MIERCOLES, 15, 0, 17, 0);
 
     return true;
 }

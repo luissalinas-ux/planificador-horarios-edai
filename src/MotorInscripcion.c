@@ -6,6 +6,7 @@
 #include "MotorInscripcion.h"
 #include "Queue.h"
 #include "Stack.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -41,15 +42,32 @@ typedef struct {
 
 struct MotorInscripcion {
     CatalogoAcademico* catalogo; /* Referencia no propietaria */
-    Queue* cola_turnos;          /* Propietaria de HorarioAlumno* */
     HorarioAlumno* horario_activo;
+    Queue* cola_materias;        /* Propietaria de char* (claves de materias por planificar) */
     Stack* historial_undo;       /* Propietaria de AccionHistorial* */
+    Stack* historial_redo;       /* Propietaria de AccionHistorial* */
     FranjaBloqueada franjas[MAX_FRANJAS_BLOQUEADAS];
     size_t num_franjas;
 };
 
-static void destruir_accion_void(void* elem) {
+static void destruir_generico_void(void* elem) {
     free(elem);
+}
+
+static char* duplicar_cadena(const char* src) {
+    size_t len = 0;
+    char* copy = NULL;
+
+    if (!src) {
+        return NULL;
+    }
+    len = strlen(src) + 1;
+    copy = (char*)malloc(len);
+    if (!copy) {
+        return NULL;
+    }
+    memcpy(copy, src, len);
+    return copy;
 }
 
 static AccionHistorial* crear_accion(TipoAccion tipo, Grupo* grupo, int creditos) {
@@ -61,6 +79,17 @@ static AccionHistorial* crear_accion(TipoAccion tipo, Grupo* grupo, int creditos
     acc->grupo = grupo;
     acc->creditos = creditos;
     return acc;
+}
+
+static void formatear_accion(const AccionHistorial* acc, char* buffer, size_t size) {
+    if (!acc || !buffer || size == 0) {
+        return;
+    }
+    snprintf(buffer, size, "%s [%s] %s (Gpo %s)",
+             (acc->tipo == ACCION_INSCRIBIR) ? "Inscripcion" : "Baja",
+             Grupo_GetClaveMateria(acc->grupo),
+             Grupo_GetNombreMateria(acc->grupo),
+             Grupo_GetNumero(acc->grupo));
 }
 
 static bool grupo_choca_franjas(const MotorInscripcion* motor, const Grupo* grupo) {
@@ -148,12 +177,14 @@ MotorInscripcion* MotorInscripcion_New(CatalogoAcademico* catalogo) {
     }
 
     motor->catalogo = catalogo;
-    motor->cola_turnos = Queue_New(HorarioAlumno_DestroyVoid);
-    motor->historial_undo = Stack_New(destruir_accion_void);
-    motor->horario_activo = NULL;
+    motor->horario_activo = HorarioAlumno_New("Estudiante FI-UNAM");
+    motor->cola_materias = Queue_New(destruir_generico_void);
+    motor->historial_undo = Stack_New(destruir_generico_void);
+    motor->historial_redo = Stack_New(destruir_generico_void);
     motor->num_franjas = 0;
 
-    if (!motor->cola_turnos || !motor->historial_undo) {
+    if (!motor->horario_activo || !motor->cola_materias ||
+        !motor->historial_undo || !motor->historial_redo) {
         MotorInscripcion_Delete(&motor);
         return NULL;
     }
@@ -167,66 +198,184 @@ void MotorInscripcion_Delete(MotorInscripcion** motor) {
     }
     HorarioAlumno_Delete(&((*motor)->horario_activo));
     Stack_Delete(&((*motor)->historial_undo));
-    Queue_Delete(&((*motor)->cola_turnos));
+    Stack_Delete(&((*motor)->historial_redo));
+    Queue_Delete(&((*motor)->cola_materias));
     free(*motor);
     *motor = NULL;
 }
 
-bool MotorInscripcion_EncolarAlumno(MotorInscripcion* motor, const char* nombre_alumno) {
-    HorarioAlumno* nuevo = NULL;
+HorarioAlumno* MotorInscripcion_GetHorarioActivo(const MotorInscripcion* motor) {
+    return motor ? motor->horario_activo : NULL;
+}
 
-    if (!motor || !nombre_alumno || nombre_alumno[0] == '\0') {
+bool MotorInscripcion_RenombrarAlumno(MotorInscripcion* motor, const char* nuevo_nombre) {
+    HorarioAlumno* nuevo = NULL;
+    size_t n = 0;
+    size_t i = 0;
+
+    if (!motor || !nuevo_nombre || nuevo_nombre[0] == '\0') {
         return false;
     }
 
-    nuevo = HorarioAlumno_New(nombre_alumno);
+    nuevo = HorarioAlumno_New(nuevo_nombre);
     if (!nuevo) {
         return false;
     }
 
-    if (!Queue_Enqueue(motor->cola_turnos, nuevo)) {
-        HorarioAlumno_Delete(&nuevo);
+    n = HorarioAlumno_GetCantidadGrupos(motor->horario_activo);
+    for (i = 0; i < n; ++i) {
+        const Grupo* g = HorarioAlumno_GetGrupoAt(motor->horario_activo, i);
+        const Materia* m = CatalogoAcademico_BuscarMateriaPorClave(
+            motor->catalogo, Grupo_GetClaveMateria(g));
+        int cred = m ? Materia_GetCreditos(m) : 1;
+        if (!HorarioAlumno_AgregarGrupo(nuevo, g, cred)) {
+            HorarioAlumno_Delete(&nuevo);
+            return false;
+        }
+    }
+
+    HorarioAlumno_Delete(&(motor->horario_activo));
+    motor->horario_activo = nuevo;
+    return true;
+}
+
+/* =========================================================================
+ * Cola de Materias por Planificar (Cola FIFO)
+ * ========================================================================= */
+
+bool MotorInscripcion_EncolarMateria(MotorInscripcion* motor, const char* clave_materia) {
+    size_t n = 0;
+    size_t i = 0;
+    bool ya_existe = false;
+    char* copia = NULL;
+
+    if (!motor || !clave_materia || clave_materia[0] == '\0') {
+        return false;
+    }
+
+    if (!CatalogoAcademico_BuscarMateriaPorClave(motor->catalogo, clave_materia)) {
+        return false;
+    }
+
+    if (HorarioAlumno_ContieneMateria(motor->horario_activo, clave_materia)) {
+        return false;
+    }
+
+    /* Verificar duplicados rotando la cola FIFO sin alterar el orden */
+    n = Queue_Size(motor->cola_materias);
+    for (i = 0; i < n; ++i) {
+        char* item = (char*)Queue_Dequeue(motor->cola_materias);
+        if (item && strcmp(item, clave_materia) == 0) {
+            ya_existe = true;
+        }
+        Queue_Enqueue(motor->cola_materias, item);
+    }
+
+    if (ya_existe) {
+        return false;
+    }
+
+    copia = duplicar_cadena(clave_materia);
+    if (!copia) {
+        return false;
+    }
+
+    if (!Queue_Enqueue(motor->cola_materias, copia)) {
+        free(copia);
         return false;
     }
 
     return true;
 }
 
-HorarioAlumno* MotorInscripcion_AtenderSiguienteAlumno(MotorInscripcion* motor) {
-    HorarioAlumno* siguiente = NULL;
+bool MotorInscripcion_DesencolarMateria(MotorInscripcion* motor, char* clave_out, size_t size) {
+    char* frente = NULL;
 
-    if (!motor || Queue_IsEmpty(motor->cola_turnos)) {
-        return NULL;
+    if (!motor || Queue_IsEmpty(motor->cola_materias)) {
+        return false;
     }
 
-    siguiente = (HorarioAlumno*)Queue_Dequeue(motor->cola_turnos);
-    if (!siguiente) {
-        return NULL;
+    frente = (char*)Queue_Dequeue(motor->cola_materias);
+    if (!frente) {
+        return false;
     }
 
-    HorarioAlumno_Delete(&(motor->horario_activo));
-    Stack_Clear(motor->historial_undo);
-    motor->horario_activo = siguiente;
+    if (clave_out && size > 0) {
+        snprintf(clave_out, size, "%s", frente);
+    }
 
-    return motor->horario_activo;
+    free(frente);
+    return true;
 }
 
-size_t MotorInscripcion_GetCantidadEnCola(const MotorInscripcion* motor) {
-    return motor ? Queue_Size(motor->cola_turnos) : 0;
+bool MotorInscripcion_QuitarMateriaDeCola(MotorInscripcion* motor, const char* clave_materia) {
+    size_t n = 0;
+    size_t i = 0;
+    bool eliminada = false;
+
+    if (!motor || !clave_materia || clave_materia[0] == '\0') {
+        return false;
+    }
+
+    n = Queue_Size(motor->cola_materias);
+    for (i = 0; i < n; ++i) {
+        char* item = (char*)Queue_Dequeue(motor->cola_materias);
+        if (item && !eliminada && strcmp(item, clave_materia) == 0) {
+            free(item);
+            eliminada = true;
+        } else {
+            Queue_Enqueue(motor->cola_materias, item);
+        }
+    }
+
+    return eliminada;
 }
 
-const char* MotorInscripcion_PeekSiguienteAlumno(const MotorInscripcion* motor) {
-    const HorarioAlumno* frente = NULL;
+void MotorInscripcion_LimpiarColaMaterias(MotorInscripcion* motor) {
+    if (motor) {
+        Queue_Clear(motor->cola_materias);
+    }
+}
+
+size_t MotorInscripcion_GetCantidadMateriasEnCola(const MotorInscripcion* motor) {
+    return motor ? Queue_Size(motor->cola_materias) : 0;
+}
+
+const char* MotorInscripcion_PeekSiguienteMateria(const MotorInscripcion* motor) {
+    const char* frente = NULL;
     if (!motor) {
         return "";
     }
-    frente = (const HorarioAlumno*)Queue_Front(motor->cola_turnos);
-    return frente ? HorarioAlumno_GetNombre(frente) : "";
+    frente = (const char*)Queue_Front(motor->cola_materias);
+    return frente ? frente : "";
 }
 
-HorarioAlumno* MotorInscripcion_GetHorarioActivo(const MotorInscripcion* motor) {
-    return motor ? motor->horario_activo : NULL;
+size_t MotorInscripcion_ObtenerColaMaterias(MotorInscripcion* motor,
+                                            const char** claves_out,
+                                            size_t max_items) {
+    size_t n = 0;
+    size_t i = 0;
+    size_t copiados = 0;
+
+    if (!motor || !claves_out || max_items == 0) {
+        return 0;
+    }
+
+    n = Queue_Size(motor->cola_materias);
+    for (i = 0; i < n; ++i) {
+        char* item = (char*)Queue_Dequeue(motor->cola_materias);
+        if (item && copiados < max_items) {
+            claves_out[copiados++] = item;
+        }
+        Queue_Enqueue(motor->cola_materias, item);
+    }
+
+    return copiados;
 }
+
+/* =========================================================================
+ * Restricciones Horarias (Franjas Bloqueadas)
+ * ========================================================================= */
 
 bool MotorInscripcion_AgregarFranjaBloqueada(MotorInscripcion* motor, DiaSemana dia,
                                              int hora_ini, int min_ini,
@@ -267,6 +416,28 @@ size_t MotorInscripcion_GetCantidadFranjasBloqueadas(const MotorInscripcion* mot
     return motor ? motor->num_franjas : 0;
 }
 
+bool MotorInscripcion_GetFranjaBloqueada(const MotorInscripcion* motor, size_t index,
+                                         DiaSemana* dia, int* hora_ini, int* min_ini,
+                                         int* hora_fin, int* min_fin) {
+    const FranjaBloqueada* f = NULL;
+
+    if (!motor || index >= motor->num_franjas) {
+        return false;
+    }
+
+    f = &motor->franjas[index];
+    if (dia) *dia = f->dia;
+    if (hora_ini) *hora_ini = f->hora_ini;
+    if (min_ini) *min_ini = f->min_ini;
+    if (hora_fin) *hora_fin = f->hora_fin;
+    if (min_fin) *min_fin = f->min_fin;
+    return true;
+}
+
+/* =========================================================================
+ * Inscripción Manual e Historial Deshacer / Rehacer (Pilas LIFO)
+ * ========================================================================= */
+
 bool MotorInscripcion_InscribirGrupo(MotorInscripcion* motor, const char* clave_materia,
                                      const char* numero_grupo) {
     const Materia* mat = NULL;
@@ -300,7 +471,9 @@ bool MotorInscripcion_InscribirGrupo(MotorInscripcion* motor, const char* clave_
         return false;
     }
 
+    Stack_Clear(motor->historial_redo);
     Grupo_SetCupo(grupo, Grupo_GetCupo(grupo) - 1);
+    MotorInscripcion_QuitarMateriaDeCola(motor, clave_materia);
     return true;
 }
 
@@ -339,11 +512,12 @@ bool MotorInscripcion_RetirarMateria(MotorInscripcion* motor, const char* clave_
         return false;
     }
 
+    Stack_Clear(motor->historial_redo);
     Grupo_SetCupo(grupo_mutable, Grupo_GetCupo(grupo_mutable) + 1);
     return true;
 }
 
-bool MotorInscripcion_Deshacer(MotorInscripcion* motor) {
+bool MotorInscripcion_Deshacer(MotorInscripcion* motor, char* descripcion_out, size_t size) {
     AccionHistorial* acc = NULL;
     bool ok = false;
 
@@ -371,12 +545,95 @@ bool MotorInscripcion_Deshacer(MotorInscripcion* motor) {
         }
     }
 
-    free(acc);
+    if (ok) {
+        if (descripcion_out && size > 0) {
+            formatear_accion(acc, descripcion_out, size);
+        }
+        if (!Stack_Push(motor->historial_redo, acc)) {
+            free(acc);
+        }
+    } else {
+        free(acc);
+    }
+
+    return ok;
+}
+
+bool MotorInscripcion_Rehacer(MotorInscripcion* motor, char* descripcion_out, size_t size) {
+    AccionHistorial* acc = NULL;
+    bool ok = false;
+
+    if (!motor || !motor->horario_activo || Stack_IsEmpty(motor->historial_redo)) {
+        return false;
+    }
+
+    acc = (AccionHistorial*)Stack_Pop(motor->historial_redo);
+    if (!acc) {
+        return false;
+    }
+
+    if (acc->tipo == ACCION_INSCRIBIR) {
+        if (Grupo_GetCupo(acc->grupo) > 0 &&
+            HorarioAlumno_AgregarGrupo(motor->horario_activo, acc->grupo, acc->creditos)) {
+            Grupo_SetCupo(acc->grupo, Grupo_GetCupo(acc->grupo) - 1);
+            MotorInscripcion_QuitarMateriaDeCola(motor, Grupo_GetClaveMateria(acc->grupo));
+            ok = true;
+        }
+    } else if (acc->tipo == ACCION_RETIRAR) {
+        if (HorarioAlumno_QuitarGrupo(motor->horario_activo,
+                                      Grupo_GetClaveMateria(acc->grupo),
+                                      acc->creditos) != NULL) {
+            Grupo_SetCupo(acc->grupo, Grupo_GetCupo(acc->grupo) + 1);
+            ok = true;
+        }
+    }
+
+    if (ok) {
+        if (descripcion_out && size > 0) {
+            formatear_accion(acc, descripcion_out, size);
+        }
+        if (!Stack_Push(motor->historial_undo, acc)) {
+            free(acc);
+        }
+    } else {
+        free(acc);
+    }
+
     return ok;
 }
 
 bool MotorInscripcion_PuedeDeshacer(const MotorInscripcion* motor) {
     return motor && motor->horario_activo && !Stack_IsEmpty(motor->historial_undo);
+}
+
+bool MotorInscripcion_PuedeRehacer(const MotorInscripcion* motor) {
+    return motor && motor->horario_activo && !Stack_IsEmpty(motor->historial_redo);
+}
+
+bool MotorInscripcion_PeekUndo(const MotorInscripcion* motor, char* buffer, size_t size) {
+    const AccionHistorial* acc = NULL;
+    if (!motor || !buffer || size == 0 || Stack_IsEmpty(motor->historial_undo)) {
+        return false;
+    }
+    acc = (const AccionHistorial*)Stack_Peek(motor->historial_undo);
+    if (!acc) {
+        return false;
+    }
+    formatear_accion(acc, buffer, size);
+    return true;
+}
+
+bool MotorInscripcion_PeekRedo(const MotorInscripcion* motor, char* buffer, size_t size) {
+    const AccionHistorial* acc = NULL;
+    if (!motor || !buffer || size == 0 || Stack_IsEmpty(motor->historial_redo)) {
+        return false;
+    }
+    acc = (const AccionHistorial*)Stack_Peek(motor->historial_redo);
+    if (!acc) {
+        return false;
+    }
+    formatear_accion(acc, buffer, size);
+    return true;
 }
 
 bool MotorInscripcion_AplicarPropuesta(MotorInscripcion* motor, const HorarioAlumno* propuesta) {
@@ -416,6 +673,7 @@ bool MotorInscripcion_AplicarPropuesta(MotorInscripcion* motor, const HorarioAlu
     }
 
     Stack_Clear(motor->historial_undo);
+    Stack_Clear(motor->historial_redo);
 
     /* Inscribir cada grupo de la propuesta elegida */
     for (i = 0; i < n; ++i) {
@@ -428,6 +686,7 @@ bool MotorInscripcion_AplicarPropuesta(MotorInscripcion* motor, const HorarioAlu
         int cred = mat ? Materia_GetCreditos(mat) : 1;
         if (HorarioAlumno_AgregarGrupo(motor->horario_activo, g_cat, cred)) {
             Grupo_SetCupo(g_cat, Grupo_GetCupo(g_cat) - 1);
+            MotorInscripcion_QuitarMateriaDeCola(motor, Grupo_GetClaveMateria(g_prop));
         }
     }
 

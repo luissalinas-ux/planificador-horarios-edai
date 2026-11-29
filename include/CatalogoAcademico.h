@@ -149,6 +149,15 @@ Grupo* CatalogoAcademico_AgregarGrupo(CatalogoAcademico* cat, const char* clave_
                                       int cupo);
 
 /**
+ * @brief Valida que un grupo tenga la misma cantidad de dias de clase (Lun-Vie)
+ *        que los demas grupos registrados de la misma asignatura (Sabado exento).
+ * @param cat Puntero constante al CatalogoAcademico.
+ * @param grupo Puntero constante al Grupo ya con sus bloques asignados.
+ * @return true si es consistente con la asignatura; false si difiere el numero de dias.
+ */
+bool CatalogoAcademico_ValidarConsistenciaDiasGrupo(const CatalogoAcademico* cat,
+                                                    const Grupo* grupo);
+/**
  * @brief Busca un grupo específico por clave de materia y número de grupo.
  * @param cat Puntero al CatalogoAcademico.
  * @param clave_materia Clave de la asignatura.

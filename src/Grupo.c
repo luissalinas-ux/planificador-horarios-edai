@@ -84,6 +84,7 @@ void Grupo_DestroyVoid(void* elem) {
     Grupo_Delete(&grupo);
 }
 
+
 bool Grupo_AgregarBloque(Grupo* grupo, DiaSemana dia,
                          int hora_ini, int min_ini,
                          int hora_fin, int min_fin) {
@@ -98,17 +99,23 @@ bool Grupo_AgregarBloque(Grupo* grupo, DiaSemana dia,
         return false;
     }
 
-    ini = hora_ini * 60 + min_ini;
-    fin = hora_fin * 60 + min_fin;
-
-    if (ini >= fin || grupo->num_bloques >= GRUPO_MAX_BLOQUES) {
+    /* Regla FI-UNAM: bloques exactos de 2 horas iniciando y terminando en hora impar (7 a 21) */
+    if (min_ini != 0 || min_fin != 0 ||
+        hora_ini < 7 || hora_fin > 21 ||
+        (hora_ini % 2) == 0 || hora_fin != hora_ini + 2) {
         return false;
     }
 
+    ini = hora_ini * 60;
+    fin = hora_fin * 60;
+
+    if (grupo->num_bloques >= GRUPO_MAX_BLOQUES) {
+        return false;
+    }
+
+
     for (i = 0; i < grupo->num_bloques; ++i) {
-        if (grupo->bloques[i].dia == dia &&
-            intervalos_se_traslapan(grupo->bloques[i].inicio_min,
-                                    grupo->bloques[i].fin_min, ini, fin)) {
+        if (grupo->bloques[i].dia == dia) {
             return false;
         }
     }
