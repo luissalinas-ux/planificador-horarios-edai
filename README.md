@@ -11,13 +11,14 @@ Sistema de consola desarrollado en **C99** bajo el paradigma de **Tipos Abstract
 
 ## Características Principales
 * **Interfaz Intuitiva en 3 Módulos:**
-  1. **Catálogo Académico:** Exploración jerárquica (`Asignaturas -> Grupos, Profesor y Horarios`), búsqueda por clave o nombre, gestión CRUD con validación de reglas FI-UNAM y persistencia en CSV.
+  1. **Catálogo Académico:** Exploración jerárquica (`Asignaturas -> Grupos, Profesor y Horarios`), búsqueda por clave o nombre, gestión CRUD con validación de integridad horaria y persistencia en CSV.
   2. **Mi Inscripción:** Horario semanal en formato de tabla matricial (`Lun`–`Sab` por bloques de 2 horas impares de `07:00` a `21:00`), inscripción/baja con control de cupos, cola FIFO de asignaturas pendientes por planificar e historial completo de **Deshacer (`Undo`)** y **Rehacer (`Redo`)**.
   3. **Optimizador de Horarios:** Configuración de franjas horarias no disponibles y generación automática de combinaciones libres de traslapes mediante **Backtracking recursivo con poda temprana**.
 * **Navegación con Pila (`Stack`):** Control de historial de pantallas para regresar con `0. Atrás` y cancelación segura en cualquier formulario.
-* **Reglas Académicas FI-UNAM:** Validación estricta de bloques de 2 horas en horarios impares (`07:00`–`21:00`) y consistencia en el número de días hábiles (`Lun`–`Vie`, con sábado opcional) entre todos los grupos de una misma asignatura.
+* **Validación Académica:** Verificación estricta de sesiones de 2 horas en horarios impares (`07:00`–`21:00`) y consistencia en los días hábiles (`Lun`–`Vie`, con sábado opcional) entre los grupos de una misma asignatura.
 
 ## Estructura del Proyecto
+
 ```text
 planificador-horarios-edai/
 ├── include/          # Interfaces públicas opacas (.h) documentadas con Doxygen
@@ -27,6 +28,7 @@ planificador-horarios-edai/
 ├── build/            # Directorio de salida para el binario compilado
 ├── Doxyfile          # Configuración para generación de documentación HTML
 └── README.md
+```
 
 ## Compilación y Ejecución (Linux / macOS / Windows MinGW)
 
@@ -34,3 +36,10 @@ planificador-horarios-edai/
 mkdir -p build data
 gcc -Wall -Wextra -Werror -std=c99 -Iinclude src/*.c -o build/planificador
 ./build/planificador
+```
+
+## Generación de Documentación Técnica (Doxygen)
+
+```bash
+doxygen Doxyfile
+```
