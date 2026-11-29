@@ -1,0 +1,9 @@
+Compilacion (Linux):
+mkdir -p build data
+gcc -Wall -Wextra -Werror -std=c99 -Iinclude src/*.c -o build/planificador
+
+Ejecucion:
+./build/planificador
+
+Documentacion (opcional):
+doxygen Doxyfile
