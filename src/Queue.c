@@ -1,73 +1,78 @@
+/**
+ * @file Queue.c
+ * @brief Implementación privada del TAD Cola (Queue) utilizando una Lista Doblemente Enlazada.
+ */
+
 #include "Queue.h"
+#include <stdlib.h>
 
-Queue* Queue_New(size_t capacity)
-{
-    assert(capacity > 0);
-    Queue* this = (Queue*)malloc(sizeof(Queue));
-    assert(NULL != this);
+struct Queue {
+    DLL* list;
+};
 
-    this->list = SLL_New();
-    this->capacity = capacity;
+Queue* Queue_New(DLL_DestroyFn destroy_fn) {
+    Queue* queue = (Queue*)malloc(sizeof(Queue));
+    if (!queue) {
+        return NULL;
+    }
 
-    return this;
+    queue->list = DLL_New(destroy_fn);
+    if (!queue->list) {
+        free(queue);
+        return NULL;
+    }
+
+    return queue;
 }
 
-void Queue_Delete(Queue** this)
-{
-    assert(NULL != this && NULL != *this);
-    SLL_Delete(&((*this)->list));
-    free(*this);
-    *this = NULL;
+void Queue_Delete(Queue** queue) {
+    if (!queue || !*queue) {
+        return;
+    }
+    DLL_Delete(&((*queue)->list));
+    free(*queue);
+    *queue = NULL;
 }
 
-void Queue_Enqueue(Queue* this, int val)
-{
-    assert(NULL != this && !Queue_IsFull(this));
-    SLL_Push_back(this->list, SLL_New_Node(val));
+void Queue_Clear(Queue* queue) {
+    if (!queue) {
+        return;
+    }
+    DLL_Clear(queue->list);
 }
 
-int Queue_Dequeue(Queue* this)
-{
-    assert(NULL != this && !Queue_IsEmpty(this));
-    SLL_Cursor_front(this->list);
-    int val = SLL_Get(this->list);
-    SLL_Pop_front(this->list);
-    return val;
+size_t Queue_Size(const Queue* queue) {
+    return queue ? DLL_Size(queue->list) : 0;
 }
 
-int Queue_Peek(Queue* this)
-{
-    assert(NULL != this && !Queue_IsEmpty(this));
-    SLL_Cursor_front(this->list);
-    return SLL_Get(this->list);
+bool Queue_IsEmpty(const Queue* queue) {
+    return !queue || DLL_IsEmpty(queue->list);
 }
 
-bool Queue_IsEmpty(Queue* this)
-{
-    assert(NULL != this);
-    return SLL_Is_empty(this->list);
+bool Queue_Enqueue(Queue* queue, void* data) {
+    if (!queue) {
+        return false;
+    }
+    return DLL_PushBack(queue->list, data);
 }
 
-bool Queue_IsFull(Queue* this)
-{
-    assert(NULL != this);
-    return (SLL_Len(this->list) >= this->capacity);
+void* Queue_Dequeue(Queue* queue) {
+    if (!queue) {
+        return NULL;
+    }
+    return DLL_PopFront(queue->list);
 }
 
-size_t Queue_Len(Queue* this)
-{
-    assert(NULL != this);
-    return SLL_Len(this->list);
+void* Queue_Front(const Queue* queue) {
+    if (!queue) {
+        return NULL;
+    }
+    return DLL_PeekFront(queue->list);
 }
 
-size_t Queue_Capacity(Queue* this)
-{
-    assert(NULL != this);
-    return this->capacity;
-}
-
-void Queue_MakeEmpty(Queue* this)
-{
-    assert(NULL != this);
-    SLL_Make_empty(this->list);
+void* Queue_Back(const Queue* queue) {
+    if (!queue) {
+        return NULL;
+    }
+    return DLL_PeekBack(queue->list);
 }

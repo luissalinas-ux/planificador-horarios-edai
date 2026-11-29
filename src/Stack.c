@@ -1,73 +1,71 @@
+/**
+ * @file Stack.c
+ * @brief Implementación privada del TAD Pila (Stack) utilizando una Lista Doblemente Enlazada.
+ */
+
 #include "Stack.h"
+#include <stdlib.h>
 
-Stack* Stack_New(size_t capacity)
-{
-    assert(capacity > 0);
-    Stack* this = (Stack*)malloc(sizeof(Stack));
-    assert(NULL != this);
+struct Stack {
+    DLL* list;
+};
 
-    this->list = SLL_New();
-    this->capacity = capacity;
+Stack* Stack_New(DLL_DestroyFn destroy_fn) {
+    Stack* stack = (Stack*)malloc(sizeof(Stack));
+    if (!stack) {
+        return NULL;
+    }
 
-    return this;
+    stack->list = DLL_New(destroy_fn);
+    if (!stack->list) {
+        free(stack);
+        return NULL;
+    }
+
+    return stack;
 }
 
-void Stack_Delete(Stack** pThis)
-{
-    assert(NULL != pThis && NULL != *pThis);
-    SLL_Delete(&((*pThis)->list));
-    free(*pThis);
-    *pThis = NULL;
+void Stack_Delete(Stack** stack) {
+    if (!stack || !*stack) {
+        return;
+    }
+    DLL_Delete(&((*stack)->list));
+    free(*stack);
+    *stack = NULL;
 }
 
-void Stack_Push(Stack* this, int val)
-{
-    assert(NULL != this && !Stack_IsFull(this));
-    SLL_Push_front(this->list, SLL_New_Node(val));
+void Stack_Clear(Stack* stack) {
+    if (!stack) {
+        return;
+    }
+    DLL_Clear(stack->list);
 }
 
-int Stack_Pop(Stack* this)
-{
-    assert(NULL != this && !Stack_IsEmpty(this));
-    SLL_Cursor_front(this->list);
-    int val = SLL_Get(this->list);
-    SLL_Pop_front(this->list);
-    return val;
+size_t Stack_Size(const Stack* stack) {
+    return stack ? DLL_Size(stack->list) : 0;
 }
 
-int Stack_Peek(Stack* this)
-{
-    assert(NULL != this && !Stack_IsEmpty(this));
-    SLL_Cursor_front(this->list);
-    return SLL_Get(this->list);
+bool Stack_IsEmpty(const Stack* stack) {
+    return !stack || DLL_IsEmpty(stack->list);
 }
 
-bool Stack_IsEmpty(Stack* this)
-{
-    assert(NULL != this);
-    return SLL_Is_empty(this->list);
+bool Stack_Push(Stack* stack, void* data) {
+    if (!stack) {
+        return false;
+    }
+    return DLL_PushFront(stack->list, data);
 }
 
-bool Stack_IsFull(Stack* this)
-{
-    assert(NULL != this);
-    return (SLL_Len(this->list) >= this->capacity);
+void* Stack_Pop(Stack* stack) {
+    if (!stack) {
+        return NULL;
+    }
+    return DLL_PopFront(stack->list);
 }
 
-size_t Stack_Len(Stack* this)
-{
-    assert(NULL != this);
-    return SLL_Len(this->list);
-}
-
-size_t Stack_Capacity(Stack* this)
-{
-    assert(NULL != this);
-    return this->capacity;
-}
-
-void Stack_MakeEmpty(Stack* this)
-{
-    assert(NULL != this);
-    SLL_Make_empty(this->list);
+void* Stack_Peek(const Stack* stack) {
+    if (!stack) {
+        return NULL;
+    }
+    return DLL_PeekFront(stack->list);
 }
